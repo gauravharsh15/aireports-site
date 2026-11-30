@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://gauravextensions.com/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://gauravextensions.com/docs.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://gauravextensions.com/guides/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://gauravextensions.com/guides/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://gauravextensions.com/guides/ai-magento-database-safety/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://gauravextensions.com/guides/chatgpt-magento-sql/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://gauravextensions.com/guides/magento-ai-reporting/</loc><lastmod>2026-11-21</lastmod></url>
@@ -13,7 +13,7 @@
   <url><loc>https://gauravextensions.com/guides/magento-products-without-images/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://gauravextensions.com/guides/questions-to-ask-your-magento-data/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/licence.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://gauravextensions.com/magento-database/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://gauravextensions.com/magento-database/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-database/catalog-category-product/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-database/catalog-product-entity-decimal/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-database/catalog-product-entity-int/</loc><lastmod>2026-11-21</lastmod></url>
@@ -23,16 +23,16 @@
   <url><loc>https://gauravextensions.com/magento-database/core-config-data/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-database/customer-address-entity/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-database/customer-entity/</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://gauravextensions.com/magento-database/eav-attribute/</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://gauravextensions.com/magento-database/eav-attribute/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-database/inventory-source-item/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-database/quote-item/</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://gauravextensions.com/magento-database/quote/</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://gauravextensions.com/magento-database/quote/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-database/sales-invoice/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-database/sales-order-address/</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://gauravextensions.com/magento-database/sales-order-grid/</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://gauravextensions.com/magento-database/sales-order-grid/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-database/sales-order-item/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-database/sales-order-payment/</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://gauravextensions.com/magento-database/sales-order/</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://gauravextensions.com/magento-database/sales-order/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-database/url-rewrite/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://gauravextensions.com/privacy.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://gauravextensions.com/releases/</loc><lastmod>2026-11-21</lastmod></url>
@@ -65,24 +65,24 @@
   <url><loc>https://gauravextensions.com/magento-sql/orders-pending-more-than-3-days/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-sql/paid-orders-not-shipped/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-sql/products-added-last-30-days/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://gauravextensions.com/magento-sql/products-allowing-backorders/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://gauravextensions.com/magento-sql/products-allowing-backorders/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-sql/products-disabled-in-a-store-view/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-sql/products-never-sold/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-sql/products-not-in-any-category/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-sql/products-per-attribute-set/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-sql/products-with-price-zero/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://gauravextensions.com/magento-sql/products-with-tier-prices/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://gauravextensions.com/magento-sql/products-with-tier-prices/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-sql/products-without-description/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-sql/repeat-customers-by-city/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-sql/repeat-customers-this-year/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-sql/revenue-per-website-last-month/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://gauravextensions.com/magento-sql/root-category-per-store/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://gauravextensions.com/magento-sql/root-category-per-store/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-sql/stock-per-source/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-sql/top-customers-by-spend/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-sql/total-discount-last-month/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-sql/websites-and-store-views/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://gauravextensions.com/magento-troubleshooting/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://gauravextensions.com/magento-troubleshooting/abandoned-carts/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://gauravextensions.com/magento-troubleshooting/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://gauravextensions.com/magento-troubleshooting/abandoned-carts/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-troubleshooting/configurable-product-out-of-stock/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-troubleshooting/cron-not-running/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-troubleshooting/customer-account-locked/</loc><lastmod>2026-11-26</lastmod></url>
@@ -91,12 +91,17 @@
   <url><loc>https://gauravextensions.com/magento-troubleshooting/duplicate-url-key/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-troubleshooting/empty-categories/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-troubleshooting/entity-id-vs-row-id/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://gauravextensions.com/magento-troubleshooting/indexer-stuck-processing/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://gauravextensions.com/magento-troubleshooting/indexer-stuck-processing/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-troubleshooting/largest-database-tables/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://gauravextensions.com/magento-troubleshooting/order-emails-not-sent/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://gauravextensions.com/magento-troubleshooting/order-emails-not-sent/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-troubleshooting/product-not-in-category-page/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-troubleshooting/product-not-on-second-website/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-troubleshooting/product-url-404-missing-url-rewrite/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-troubleshooting/salable-quantity-zero/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://gauravextensions.com/magento-troubleshooting/store-view-attribute-overrides/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://gauravextensions.com/magento-troubleshooting/bundle-product-out-of-stock/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://gauravextensions.com/magento-troubleshooting/flat-catalog-magento-2-4/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://gauravextensions.com/magento-troubleshooting/inline-translation-table/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://gauravextensions.com/magento-troubleshooting/related-products-not-showing/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://gauravextensions.com/magento-troubleshooting/search-not-working/</loc><lastmod>2026-12-01</lastmod></url>
 </urlset>

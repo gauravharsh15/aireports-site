@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Magento 2: indexer stuck in processing or reindex required – fix</title>
-  <meta name="description" content="Find out why a Magento 2 indexer stays in Processing or Reindex required, how big the changelog backlog is, and how to reset it safely. SQL and commands.">
+  <title>Magento 2 “One or more indexers are invalid” / Reindex required – fix</title>
+  <meta name="description" content="Fix the Magento 2 admin message “One or more indexers are invalid” and indexers stuck in Processing or Reindex required: status, changelog backlog, reset and reindex.">
   <link rel="canonical" href="https://gauravextensions.com/magento-troubleshooting/indexer-stuck-processing/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Magento 2: indexer stuck in processing or reindex required – fix">
-  <meta property="og:description" content="Find out why a Magento 2 indexer stays in Processing or Reindex required, how big the changelog backlog is, and how to reset it safely. SQL and commands.">
+  <meta property="og:title" content="Magento 2 “One or more indexers are invalid” / Reindex required – fix">
+  <meta property="og:description" content="Fix the Magento 2 admin message “One or more indexers are invalid” and indexers stuck in Processing or Reindex required: status, changelog backlog, reset and reindex.">
   <meta property="og:url" content="https://gauravextensions.com/magento-troubleshooting/indexer-stuck-processing/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:image" content="https://gauravextensions.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Magento 2 troubleshooting", "item": "https://gauravextensions.com/magento-troubleshooting/"}, {"@type": "ListItem", "position": 2, "name": "Why is a Magento indexer stuck on “Processing” or “Reindex required”?", "item": "https://gauravextensions.com/magento-troubleshooting/indexer-stuck-processing/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why is a Magento indexer stuck on “Processing” or “Reindex required”?", "description": "Find out why a Magento 2 indexer stays in Processing or Reindex required, how big the changelog backlog is, and how to reset it safely. SQL and commands.", "datePublished": "2026-11-26", "dateModified": "2026-11-26", "author": {"@type": "Person", "name": "Gaurav Harsh", "url": "https://www.linkedin.com/in/gaurav-harsh-2285b7118/"}, "publisher": {"@type": "Organization", "name": "Gaurav Extensions", "url": "https://gauravextensions.com/"}, "mainEntityOfPage": "https://gauravextensions.com/magento-troubleshooting/indexer-stuck-processing/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Magento 2 troubleshooting", "item": "https://gauravextensions.com/magento-troubleshooting/"}, {"@type": "ListItem", "position": 2, "name": "“One or more indexers are invalid” or “Reindex required”: how do I fix a stuck Magento indexer?", "item": "https://gauravextensions.com/magento-troubleshooting/indexer-stuck-processing/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "“One or more indexers are invalid” or “Reindex required”: how do I fix a stuck Magento indexer?", "description": "Fix the Magento 2 admin message “One or more indexers are invalid” and indexers stuck in Processing or Reindex required: status, changelog backlog, reset and reindex.", "datePublished": "2026-11-26", "dateModified": "2026-11-26", "author": {"@type": "Person", "name": "Gaurav Harsh", "url": "https://www.linkedin.com/in/gaurav-harsh-2285b7118/"}, "publisher": {"@type": "Organization", "name": "Gaurav Extensions", "url": "https://gauravextensions.com/"}, "mainEntityOfPage": "https://gauravextensions.com/magento-troubleshooting/indexer-stuck-processing/"}</script>
 </head>
 <body>
 <header class="site-head">
@@ -40,9 +40,9 @@
 <main class="wrap">
   <article class="prose guide">
     <p class="crumbs"><a href="/magento-troubleshooting/">Magento 2 troubleshooting</a> › Indexing and cron</p>
-    <h1>Why is a Magento indexer stuck on “Processing” or “Reindex required”?</h1>
+    <h1>“One or more indexers are invalid” or “Reindex required”: how do I fix a stuck Magento indexer?</h1>
     <p class="byline">By <a href="https://www.linkedin.com/in/gaurav-harsh-2285b7118/" rel="author">Gaurav Harsh</a>, Magento developer · 26 November 2026 · Magento Open Source and Adobe Commerce 2.4</p>
-    <p class="answer"><b>Short answer:</b> An indexer that crashed mid-run stays marked <i>working</i>, and Magento won't start it again. In <i>Update by Schedule</i> mode, changes also pile up in changelog tables when cron stops. Check both, then reset and reindex.</p>
+    <p class="answer"><b>Short answer:</b> The admin message <i>One or more indexers are invalid. Make sure your Magento cron job is running.</i> means an indexer needs a rebuild or cron isn't processing it. An indexer that crashed mid-run stays marked <i>working</i>, and Magento won't start it again. In <i>Update by Schedule</i> mode, changes also pile up in changelog tables when cron stops. Check both, then reset and reindex.</p>
     <p>Each indexer has a status in <code>indexer_state</code> (<i>valid</i>, <i>invalid</i>, <i>working</i>). In <i>Update by Schedule</i> mode, triggers write changed IDs into <code>*_cl</code> changelog tables, and cron processes them; <code>mview_state.version_id</code> is how far it got.</p>
     <h2>Check it step by step</h2>
     <p class="callout">These queries only read data. Run them on a copy of your database if you can, or ask your developer to. If your tables have a prefix (set in <code>app/etc/env.php</code>), add it to each table name.</p>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magento 2 search not working or returning no results – checks and fix</title>
+  <meta name="description" content="Magento 2 search shows no results or an error? Check the OpenSearch connection, the search index, product visibility and zero-result search terms, with SQL and commands.">
+  <link rel="canonical" href="https://gauravextensions.com/magento-troubleshooting/search-not-working/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Magento 2 search not working or returning no results – checks and fix">
+  <meta property="og:description" content="Magento 2 search shows no results or an error? Check the OpenSearch connection, the search index, product visibility and zero-result search terms, with SQL and commands.">
+  <meta property="og:url" content="https://gauravextensions.com/magento-troubleshooting/search-not-working/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:image" content="https://gauravextensions.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Magento 2 troubleshooting", "item": "https://gauravextensions.com/magento-troubleshooting/"}, {"@type": "ListItem", "position": 2, "name": "Why is Magento 2 search not working?", "item": "https://gauravextensions.com/magento-troubleshooting/search-not-working/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why is Magento 2 search not working?", "description": "Magento 2 search shows no results or an error? Check the OpenSearch connection, the search index, product visibility and zero-result search terms, with SQL and commands.", "datePublished": "2026-11-26", "dateModified": "2026-11-26", "author": {"@type": "Person", "name": "Gaurav Harsh", "url": "https://www.linkedin.com/in/gaurav-harsh-2285b7118/"}, "publisher": {"@type": "Organization", "name": "Gaurav Extensions", "url": "https://gauravextensions.com/"}, "mainEntityOfPage": "https://gauravextensions.com/magento-troubleshooting/search-not-working/"}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo-mark.svg" alt="" width="28" height="28">AI Reports</a>
+    <nav class="nav">
+      <a href="/#how">How it works</a>
+      <a href="/#security">Security</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/guides/">Guides</a>
+      <a href="/docs.html">Docs</a>
+      <a class="btn btn-primary nav-cta" href="/#pricing">Get a licence</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="prose guide">
+    <p class="crumbs"><a href="/magento-troubleshooting/">Magento 2 troubleshooting</a> › Search</p>
+    <h1>Why is Magento 2 search not working?</h1>
+    <p class="byline">By <a href="https://www.linkedin.com/in/gaurav-harsh-2285b7118/" rel="author">Gaurav Harsh</a>, Magento developer · 26 November 2026 · Magento Open Source and Adobe Commerce 2.4</p>
+    <p class="answer"><b>Short answer:</b> Magento 2.4 search runs on OpenSearch (or Elasticsearch on older 2.4 versions). When search breaks for everything, the search server or its index is the cause. When only some products are missing, it's their visibility, status or website, or the index is behind.</p>
+    <p>If every search shows an error page or nothing at all, start with the connection. If search works but a product isn't found, start with the product.</p>
+    <h2>Check it step by step</h2>
+    <p class="callout">These queries only read data. Run them on a copy of your database if you can, or ask your developer to. If your tables have a prefix (set in <code>app/etc/env.php</code>), add it to each table name.</p>
+    <h3>1. Which search engine and host Magento uses</h3>
+<p>Works on Magento Open Source and Adobe Commerce:</p>
+<pre><code>SELECT path, scope, scope_id, value
+FROM core_config_data
+WHERE path LIKE &#x27;catalog/search/%&#x27;
+ORDER BY path;</code></pre>
+    <p>No row means the default from <code>app/etc/env.php</code> or <code>config.php</code> is used. The host and port must be reachable from the web server, not just from your laptop.</p>
+    <h3>2. Is the search index valid and up to date?</h3>
+<p>Works on Magento Open Source and Adobe Commerce:</p>
+<pre><code>SELECT i.indexer_id, i.status, i.updated, m.mode, m.status AS schedule_status, m.version_id
+FROM indexer_state i
+LEFT JOIN mview_state m ON m.view_id = i.indexer_id
+WHERE i.indexer_id = &#x27;catalogsearch_fulltext&#x27;;</code></pre>
+    <p><i>invalid</i> or <i>working</i> for a long time means the index needs a rebuild; see <a href="/magento-troubleshooting/indexer-stuck-processing/">indexer stuck</a>.</p>
+    <h3>3. Can this product be found at all?</h3>
+    <p>Only visibility 3 (<i>Search</i>) and 4 (<i>Catalog, Search</i>) are searchable, and the product must be enabled in that store view.</p>
+<h4>Magento Open Source</h4>
+<pre><code>SET @sku = &#x27;ABC-123&#x27;;  -- your SKU
+SELECT a.attribute_code, v.store_id, v.value
+FROM catalog_product_entity e
+JOIN eav_entity_type t ON t.entity_type_code = &#x27;catalog_product&#x27;
+JOIN eav_attribute a_status     ON a_status.entity_type_id     = t.entity_type_id AND a_status.attribute_code     = &#x27;status&#x27;
+JOIN eav_attribute a_visibility ON a_visibility.entity_type_id = t.entity_type_id AND a_visibility.attribute_code = &#x27;visibility&#x27;
+JOIN catalog_product_entity_int v ON v.entity_id = e.entity_id AND v.attribute_id IN (a_status.attribute_id, a_visibility.attribute_id)
+JOIN eav_attribute a ON a.attribute_id = v.attribute_id
+WHERE e.sku = @sku
+ORDER BY a.attribute_code, v.store_id;</code></pre>
+<h4>Adobe Commerce</h4>
+<p>Product, category, rule and CMS values are stored per version and joined on <code>row_id</code> (<a href="/magento-troubleshooting/entity-id-vs-row-id/">why</a>):</p>
+<pre><code>SET @sku = &#x27;ABC-123&#x27;;  -- your SKU
+SELECT a.attribute_code, v.store_id, v.value
+FROM catalog_product_entity e
+JOIN eav_entity_type t ON t.entity_type_code = &#x27;catalog_product&#x27;
+JOIN eav_attribute a_status     ON a_status.entity_type_id     = t.entity_type_id AND a_status.attribute_code     = &#x27;status&#x27;
+JOIN eav_attribute a_visibility ON a_visibility.entity_type_id = t.entity_type_id AND a_visibility.attribute_code = &#x27;visibility&#x27;
+JOIN catalog_product_entity_int v ON v.row_id = e.row_id AND v.attribute_id IN (a_status.attribute_id, a_visibility.attribute_id)
+JOIN eav_attribute a ON a.attribute_id = v.attribute_id
+WHERE e.sku = @sku
+  AND e.created_in &lt;= UNIX_TIMESTAMP() AND e.updated_in &gt; UNIX_TIMESTAMP()
+ORDER BY a.attribute_code, v.store_id;</code></pre>
+    <h3>4. What customers searched for and found nothing</h3>
+<p>Works on Magento Open Source and Adobe Commerce:</p>
+<pre><code>SELECT query_text, store_id, num_results, popularity, updated_at
+FROM search_query
+WHERE num_results = 0
+ORDER BY popularity DESC
+LIMIT 50;</code></pre>
+    <p>These are your missing products, missing synonyms and spelling variants. Add synonyms in <b>Marketing › SEO &amp; Search › Search Synonyms</b>.</p>
+    <h2>How to fix it</h2>
+    <ul><li>Test the connection in <b>Stores › Configuration › Catalog › Catalog › Catalog Search › Test Connection</b>. “No alive nodes found in your cluster” means Magento can't reach the search server: check it's running and the host, port and credentials.</li><li>Rebuild the index: <pre><code>bin/magento indexer:reindex catalogsearch_fulltext
+bin/magento cache:flush</code></pre></li><li>Searches shorter than <b>Minimal Query Length</b> (3 by default, same configuration section) return nothing.</li></ul>
+    <h2>Good to know</h2>
+    <ul><li>After a Magento upgrade, check the search engine version is one your Magento version supports; an unsupported version often fails quietly.</li></ul>
+
+    <aside class="shortcut">
+      <p class="shortcut-kicker">The quick way</p>
+      <p>Ask <a href="/">AI Reports</a> in plain English, from the Magento admin:</p>
+      <p class="shortcut-q">“What did customers search for this month that returned no results?”</p>
+      <p>You get the list as a table you can download as CSV. It runs read-only on your own store, in Table + CSV mode, in under a minute. No SQL needed.</p>
+      <p><a class="btn btn-primary" href="/">See how AI Reports works</a></p>
+    </aside>
+    <h2>Related</h2>
+    <ul class="related"><li><a href="/magento-troubleshooting/salable-quantity-zero/">Why is salable quantity 0 when the product has stock?</a></li><li><a href="/magento-troubleshooting/indexer-stuck-processing/">“One or more indexers are invalid” or “Reindex required”: how do I fix a stuck Magento indexer?</a></li><li><a href="/magento-troubleshooting/cron-not-running/">How do I check if Magento cron is running?</a></li><li><a href="/magento-troubleshooting/product-url-404-missing-url-rewrite/">Why does a Magento product URL return 404?</a></li><li><a href="/magento-troubleshooting/configurable-product-out-of-stock/">Why does a configurable product show out of stock when its variants are in stock?</a></li><li><a href="/magento-troubleshooting/product-not-in-category-page/">Why doesn&#x27;t a product show on its category page?</a></li><li><a href="/magento-database/core-config-data/">The <code>core_config_data</code> table explained</a></li><li><a href="/magento-database/catalog-product-entity/">The <code>catalog_product_entity</code> table explained</a></li><li><a href="/magento-database/eav-attribute/">The <code>eav_attribute</code> table explained</a></li></ul>
+
+    <div class="author">
+      <img src="/images/gaurav.jpg" alt="Gaurav Harsh" width="56" height="56" loading="lazy">
+      <p><b>Gaurav Harsh</b> is a Magento developer who works on large Adobe Commerce stores and builds <a href="/">AI Reports</a>, a Magento extension for asking your store's data questions in plain English. <a href="https://www.linkedin.com/in/gaurav-harsh-2285b7118/">LinkedIn</a></p>
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gaurav Extensions</span>
+    <nav>
+      <a href="/guides/">Guides</a>
+      <a href="/docs.html">Docs</a>
+      <a href="/releases/">Releases</a>
+      <a href="/user-guide/">User guide</a>
+      <a href="/licence.html">Licence</a>
+      <a href="/privacy.html">Privacy</a>
+      <a data-contact href="#">Contact</a>
+    </nav>
+    <div class="tm">Magento and Adobe Commerce are trademarks of Adobe Inc. AI Reports is not affiliated with or endorsed by Adobe.</div>
+  </div>
+</footer>
+<script src="/site.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b4a12f6e374f441fac19fbee0a9a2779"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

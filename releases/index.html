@@ -41,6 +41,11 @@
     <h1>Releases</h1>
     <p class="lead-left">What changed in each version, newest first. To update, follow <a href="/docs.html">Docs › Updating</a>. If you stop renewing, you keep every version released while your plan was active.</p>
 
+    <section class="release" id="v3-0-3">
+      <h2>3.0.3 <span class="release-date">1 December 2026</span></h2>
+      <p class="release-title">Long questions no longer time out</p>
+      <ul><li><b>Questions run in the background.</b> Stores behind a CDN or load balancer (CloudFront, an AWS load balancer, Cloudflare) could show <i>HTTP 504</i> on questions that took longer than 60–100 seconds, even though the answer was ready on the server. Now <b>Ask</b> starts the question and the page checks back every 2 seconds until the answer is ready, so no request lasts long enough to be cut off.</li><li>If the server stops working on a question, the page says so within about 15 seconds instead of waiting. After 45 seconds it tells you that bigger questions can take a few minutes.</li><li>Other admin tabs stay usable while a question runs.</li><li>Connection problems now say the store's server couldn't be reached, instead of blaming the AI provider.</li><li>Run <code>bin/magento setup:upgrade</code> after updating: it adds one table for questions in progress. A reply is kept only until the page shows it, and anything left over is deleted within an hour. The store snapshot then rebuilds overnight, or run <code>bin/magento aireports:knowledge:build</code> straight away.</li></ul>
+    </section>
     <section class="release" id="v3-0-2">
       <h2>3.0.2 <span class="release-date">21 November 2026</span></h2>
       <p class="release-title">PHP 8.4 support</p>

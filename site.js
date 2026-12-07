@@ -214,3 +214,20 @@ const reduceMotion = (() => {
     }
   })();
 })();
+
+// Hero tour video: the overlay button and every "Watch the tour" link start it.
+(() => {
+  const v = document.getElementById("tour-video");
+  if (!v) return;
+  const fig = v.closest(".hero-video");
+  const play = (e) => {
+    if (e) e.preventDefault();
+    fig.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    v.play().catch(() => {});
+  };
+  document.querySelectorAll("[data-play-tour]").forEach((b) => b.addEventListener("click", play));
+  // Hide the native controls until the tour starts, so the play button is the one thing to press.
+  v.controls = false;
+  v.addEventListener("click", () => { if (v.paused && !v.controls) play(); });
+  v.addEventListener("play", () => { fig.classList.add("playing"); v.controls = true; });
+})();

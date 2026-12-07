@@ -35,7 +35,7 @@
       <a href="#pricing">Pricing</a>
       <a href="guides/">Guides</a>
       <a href="docs.html">Docs</a>
-      <a class="btn btn-primary nav-cta" href="#pricing">Get a licence</a>
+      <a class="btn btn-primary nav-cta" href="#watch" data-play-tour>Watch the tour</a>
     </nav>
   </div>
 </header>
@@ -51,8 +51,8 @@
       <h1 class="rise" style="--d:.12s">AI reporting for Magento.<br> <span>Any question, any table.</span></h1>
       <p class="lead rise" style="--d:.22s">Ask about anything in your store's data, not a fixed list of reports: orders, products, customers, and the tables your other extensions add. You get a checked answer with its evidence, or a downloadable table, in under a minute.</p>
       <div class="cta-row rise" style="--d:.3s">
-        <a class="btn btn-primary" href="#pricing">Get a licence <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#tour">See what it does</a>
+        <a class="btn btn-primary" href="#watch" data-play-tour>Watch the 2½-minute tour <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#demo">Book a 15-minute demo</a>
       </div>
       <ul class="trust rise" style="--d:.38s">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Read-only by design</li>
@@ -60,90 +60,14 @@
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Every query logged</li>
       </ul>
 
-      <figure class="shot hero-shot reveal">
-        <div class="mk" data-demo role="img" aria-label="Illustration of the Ask the database page in the Magento admin. A question is typed, the tool checks the store, and a written answer or a table appears.">
-          <div class="mk-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mk-url">shop.example.com/admin/aireports/query</span></div>
-          <div class="mk-admin" aria-hidden="true">
-            <div class="mk-side"><span>Dashboard</span><span>Sales</span><span>Catalog</span><span>Customers</span><span class="on">Reports</span><span>Stores</span></div>
-            <div class="mk-page">
-              <div class="m-head">
-                <div class="m-title">Ask the database</div>
-                <div class="m-actions"><span class="m-pill ok">$3.12 of $50 this month</span><span class="m-btn m-btn-sm m-btn-ghost m-hide-sm">Saved reports (4)</span><span class="m-link m-hide-sm">AI Knowledge</span><span class="m-link m-hide-sm">Query log</span></div>
-              </div>
-              <div class="m-card m-ask">
-                <div class="m-q"><span data-demo-q>Why is SKU 24-MB01 not showing in the Outdoor store view?</span><i class="m-caret"></i></div>
-                <div class="m-askbar">
-                  <span class="m-seg"><b class="on" data-demo-mode="answer">Answer</b><b data-demo-mode="table">Table + CSV</b></span>
-                  <span class="m-seg m-seg-sm m-hide-sm"><b data-demo-preset="quick">Quick <em>$</em></b><b data-demo-preset="standard">Standard <em>$$</em></b><b class="on" data-demo-preset="thorough">Thorough <em>$$$</em></b></span>
-                  <span class="grow"></span>
-                  <span class="m-btn m-btn-primary" data-demo-ask>Ask</span>
-                </div>
-              </div>
-              <div class="m-stage">
-                <div class="m-wait" data-demo-wait hidden><span class="m-orbit"><i></i><i></i><i></i></span><span><b data-demo-step>Looking at your store</b><small>Usually a few seconds</small></span></div>
-                <div class="m-out" data-demo-out>
-                  <div class="m-card">
-                    <div class="m-card-title">SKU 24-MB01 in the Outdoor store view <span class="m-badge">Double-checked</span></div>
-                    <div class="m-answer">
-                      <p><b>It's disabled in the Outdoor store view only.</b></p>
-                      <ul>
-                        <li>Enabled by default, but a store-view override sets <b>status = Disabled</b> for Outdoor (store 3).</li>
-                        <li>It's in the right website and in stock, so the override is the only blocker.</li>
-                        <li><b>Fix:</b> remove the store-view override, or set it to Enabled.</li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div class="m-after"><span>Was this right? <span class="m-btn m-btn-sm">👍 Yes</span><span class="m-btn m-btn-sm">👎 No</span></span><span class="m-meta">2 queries · 9k tokens · $0.24 · <span class="m-link">Details ▸</span></span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <template data-ex data-q="Why is SKU 24-MB01 not showing in the Outdoor store view?" data-mode="answer" data-preset="thorough" data-steps="Looking at your store|Finding the data|Checking the results|Writing the answer">
-            <div class="m-card">
-              <div class="m-card-title">SKU 24-MB01 in the Outdoor store view <span class="m-badge">Double-checked</span></div>
-              <div class="m-answer">
-                <p><b>It's disabled in the Outdoor store view only.</b></p>
-                <ul>
-                  <li>Enabled by default, but a store-view override sets <b>status = Disabled</b> for Outdoor (store 3).</li>
-                  <li>It's in the right website and in stock, so the override is the only blocker.</li>
-                  <li><b>Fix:</b> remove the store-view override, or set it to Enabled.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="m-after"><span>Was this right? <span class="m-btn m-btn-sm">👍 Yes</span><span class="m-btn m-btn-sm">👎 No</span></span><span class="m-meta">2 queries · 9k tokens · $0.24 · <span class="m-link">Details ▸</span></span></div>
-          </template>
-          <template data-ex data-q="Orders and revenue by country last month" data-mode="table" data-preset="standard" data-steps="Looking at your store|Finding the data|Building the table">
-            <div class="m-card">
-              <div class="m-card-title"><span>Results <small>· 5 rows</small></span><span class="m-actions"><span class="m-btn m-btn-sm m-btn-ghost">Save as report</span><span class="m-btn m-btn-sm">Download CSV</span></span></div>
-              <div class="m-assumed">Assumed: "last month" = October 2026, grouped by billing country</div>
-              <div class="m-table-wrap"><table class="m-table">
-                <thead><tr><th>Country</th><th class="n">Orders</th><th class="n">Revenue</th><th class="n">Avg. order</th></tr></thead>
-                <tbody>
-                  <tr><td>United States</td><td class="n">1,284</td><td class="n">$162,410</td><td class="n">$126.49</td></tr>
-                  <tr><td>Canada</td><td class="n">412</td><td class="n">$49,870</td><td class="n">$121.04</td></tr>
-                  <tr><td>United Kingdom</td><td class="n">236</td><td class="n">$28,115</td><td class="n">$119.13</td></tr>
-                  <tr><td>Germany</td><td class="n">171</td><td class="n">$21,960</td><td class="n">$128.42</td></tr>
-                  <tr><td>Australia</td><td class="n">98</td><td class="n">$12,904</td><td class="n">$131.67</td></tr>
-                </tbody>
-              </table></div>
-            </div>
-            <div class="m-after"><span>Was this right? <span class="m-btn m-btn-sm">👍 Yes</span><span class="m-btn m-btn-sm">👎 No</span></span><span class="m-meta">1 query · 5 rows · $0.04 · <span class="m-link">Details ▸</span></span></div>
-          </template>
-          <template data-ex data-q="How many customers signed up in October?" data-mode="answer" data-preset="quick" data-steps="Looking at your store|Finding the data|Writing the answer">
-            <div class="m-card">
-              <div class="m-card-title">New customers in October 2026</div>
-              <div class="m-answer">
-                <p><b>1,942 new customer accounts</b> in October 2026, up 12% on September (1,734).</p>
-                <ul>
-                  <li>Counted by account creation date, across all websites.</li>
-                  <li>Guest checkouts aren't included.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="m-after"><span>Was this right? <span class="m-btn m-btn-sm">👍 Yes</span><span class="m-btn m-btn-sm">👎 No</span></span><span class="m-meta">1 query · $0.01 · <span class="m-link">Details ▸</span></span></div>
-          </template>
+      <figure class="shot hero-shot hero-video reveal" id="watch">
+        <div class="vid">
+          <video id="tour-video" controls playsinline preload="metadata" poster="images/aireports-demo-poster.jpg" aria-label="Two-and-a-half-minute tour of AI Reports on a demo Magento store">
+            <source src="images/aireports-demo.mp4" type="video/mp4">
+          </video>
+          <button class="vid-play" type="button" data-play-tour aria-label="Play the 2½-minute tour"><span class="vid-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>Watch the 2½-minute tour</button>
         </div>
-        <figcaption>Illustration with sample data. In your store it lives under Reports › AI SQL Reports.</figcaption>
+        <figcaption>Recorded on a demo store with 22,000 orders. Every answer shown is a real AI answer; the waits are shortened.</figcaption>
       </figure>
 
       <div class="works reveal">
@@ -153,6 +77,21 @@
         <b>Anthropic Claude</b><span class="dot"></span>
         <b>OpenAI</b><span class="dot"></span>
         <b>Google Gemini</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SEE IT WORK ======================= -->
+  <section id="demo" class="tight">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <span class="blob blob-2" aria-hidden="true"></span>
+        <h2>See it answer <span>your questions.</span></h2>
+        <p>15 minutes on a screen share. Send three questions you'd want to ask about your store's data, and I'll run them live on a demo store. Nothing to install.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" data-contact data-subject="AI Reports: 15-minute demo" data-body="Hi Gaurav,%0A%0AI'd like a 15-minute demo of AI Reports.%0A%0AOur store: %0AThree questions I'd like to see answered:%0A1. %0A2. %0A3. %0A%0ATimes that suit me (with time zone): %0A" href="#">Book a 15-minute demo <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#tour">See what it does</a>
+        </div>
       </div>
     </div>
   </section>
@@ -398,7 +337,7 @@
       <div class="reveal">
         <span class="label"><b>05</b> / Measured</span>
         <h2>Tested on a real, <span>complicated store.</span></h2>
-        <p class="section-lead">An Adobe Commerce 2.4.8 installation with more than 700 modules, content staging, multi-source inventory, B2B and over 30 store views. Nine real questions with known answers, covering product visibility, stock, orders and store setup.</p>
+        <p class="section-lead">A large, heavily customised Adobe Commerce 2.4.8 installation. Nine real questions with known answers, covering product visibility, stock, orders and store setup.</p>
       </div>
       <div class="stats reveal">
         <div class="stat"><b data-count="9" data-suffix=" of 9">9 of 9</b><span>answered correctly</span></div>
@@ -418,6 +357,7 @@
         <h2>Read-only, <span>at every layer.</span></h2>
         <p class="section-lead">It runs AI-written SQL against production, so safety never rests on a single check.</p>
         <p class="fine">Anyone with access reads every non-blocked table across all websites, so grant it only to roles that may see that data.</p>
+        <p class="fine"><a href="security-overview.pdf">Security overview for your IT team (PDF, 1 page) →</a></p>
       </div>
       <ul class="checks reveal" style="--d:.1s">
         <li><b>A separate read-only MySQL user</b>, set only in env.php, plus a forced read-only session.</li>
@@ -520,7 +460,8 @@
         <h2>Good questions, <span>answered.</span></h2>
       </div>
       <div class="faq reveal">
-        <details><summary>Can I try it before buying?</summary><p>Yes. Ask for a free 14-day trial key and install it on your store, or try the free open-source version 2 on GitHub. Every plan also comes with a 14-day money-back guarantee.</p></details>
+        <details><summary>Can I try it before buying?</summary><p>Yes. Book a 15-minute demo and see it answer your questions on a demo store, ask for a free 14-day trial key and install it on your store, or try the free open-source version 2 on GitHub. Every plan also comes with a 14-day money-back guarantee.</p></details>
+        <details><summary>Who installs it?</summary><p>Your developer, in about 15 minutes, with the step-by-step guide in the docs. They need SSH access, a read-only MySQL user and an API key from your AI provider. If you'd like help, a guided setup on a call with your developer costs $69.</p></details>
         <details><summary>What if it doesn't work for our store?</summary><p>E-mail us within 14 days of buying and you get a full refund, no questions asked. We'd still like to hear what went wrong, because that's how the product gets better.</p></details>
         <details><summary>Does my store data go to you?</summary><p>No. Questions, queries and results go from your server to the AI provider you choose, under your own account. The only call to us is a daily licence check that sends the licence key, your domain and the module and Magento versions.</p></details>
         <details><summary>What does the AI usage cost?</summary><p>On our test store a question averaged $0.11 with Claude Opus 5.5, from $0.04 for simple counts to $0.37 for a full "why isn't this showing" diagnosis. With Claude Sonnet 5.5 as the Standard model, questions averaged about $0.05 and still got 9 of 9 right. Saved reports cost nothing to re-run; re-used approved answers cost nothing in Table mode and less in Answer mode.</p></details>
@@ -539,10 +480,10 @@
       <div class="cta-band reveal">
         <span class="blob blob-2" aria-hidden="true"></span>
         <h2>Give your team <span>the answers.</span></h2>
-        <p>Install it in about 15 minutes, keep your data on your server, and stop writing tickets for simple questions.</p>
+        <p>Keep your data on your server, and stop writing tickets for simple questions. See it answer yours first.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#pricing">Get a licence <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" data-contact href="#">Email us</a>
+          <a class="btn btn-primary" data-contact data-subject="AI Reports: 15-minute demo" data-body="Hi Gaurav,%0A%0AI'd like a 15-minute demo of AI Reports.%0A%0AOur store: %0AThree questions I'd like to see answered:%0A1. %0A2. %0A3. %0A%0ATimes that suit me (with time zone): %0A" href="#">Book a 15-minute demo <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#pricing">See pricing</a>
         </div>
       </div>
     </div>

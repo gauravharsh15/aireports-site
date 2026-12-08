@@ -43,6 +43,8 @@
     <h1>Why does a configurable product show out of stock when its variants are in stock?</h1>
     <p class="byline">By <a href="https://www.linkedin.com/in/gaurav-harsh-2285b7118/" rel="author">Gaurav Harsh</a>, Magento developer · 26 November 2026 · Magento Open Source and Adobe Commerce 2.4</p>
     <p class="answer"><b>Short answer:</b> A configurable product is in stock only if at least one child is enabled, assigned to the website, and salable, and the parent's own stock flag is <i>In Stock</i>. Check the children first, then the parent.</p>
+    <h2>Error messages and what they mean</h2>
+    <dl class="errors"><dt><code>This product is out of stock.</code></dt><dd>On add to cart: the chosen child, or the parent itself, is out of stock in the stock index. Checks 1 and 3.</dd><dt><code>You need to choose options for your item.</code></dt><dd>The configurable was added without picking a variant. When no child is salable, the option list on the page can be empty, so customers can't choose one: check 1.</dd></dl>
     <h2>Check it step by step</h2>
     <p class="callout">These queries only read data. Run them on a copy of your database if you can, or ask your developer to. If your tables have a prefix (set in <code>app/etc/env.php</code>), add it to each table name.</p>
     <h3>1. The children: status, website and stock</h3>

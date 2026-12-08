@@ -44,6 +44,8 @@
     <p class="byline">By <a href="https://www.linkedin.com/in/gaurav-harsh-2285b7118/" rel="author">Gaurav Harsh</a>, Magento developer · 26 November 2026 · Magento Open Source and Adobe Commerce 2.4</p>
     <p class="answer"><b>Short answer:</b> Magento serves product pages through <code>url_rewrite</code>. If the product has no row there for that store view, its URL 404s even though the product is fine. This happens after imports, website changes and direct database edits.</p>
     <p>When a product is saved, Magento writes one <code>url_rewrite</code> row per store view (and per category path, if enabled). Products changed without a save (imports with some tools, SQL updates, website assignment by script) can end up with none.</p>
+    <h2>Error messages and what they mean</h2>
+    <dl class="errors"><dt><code>Whoops, our bad...</code></dt><dd>The heading of Magento's default 404 page (<i>The page you requested was not found, and we have a fine guess why.</i>). For a product that's enabled and visible, the usual cause is a missing URL rewrite: check 1.</dd></dl>
     <h2>Check it step by step</h2>
     <p class="callout">These queries only read data. Run them on a copy of your database if you can, or ask your developer to. If your tables have a prefix (set in <code>app/etc/env.php</code>), add it to each table name.</p>
     <h3>1. Does this product have rewrites?</h3>

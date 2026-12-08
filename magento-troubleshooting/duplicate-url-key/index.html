@@ -43,6 +43,8 @@
     <h1>How do I fix “URL key for specified store already exists”?</h1>
     <p class="byline">By <a href="https://www.linkedin.com/in/gaurav-harsh-2285b7118/" rel="author">Gaurav Harsh</a>, Magento developer · 26 November 2026 · Magento Open Source and Adobe Commerce 2.4</p>
     <p class="answer"><b>Short answer:</b> The path the product wants is already taken in that store view, by another product with the same <code>url_key</code>, or by a category, CMS page or custom rewrite. Find who owns it, then change one of them.</p>
+    <h2>Error messages and what they mean</h2>
+    <dl class="errors"><dt><code>URL key for specified store already exists.</code></dt><dd>On saving a product or category in the admin: the path is already taken in that store view. Check 1 shows who owns it.</dd><dt><code>Url key: &#x27;…&#x27; was already generated for an item with the SKU: &#x27;…&#x27;. You need to specify the unique URL key manually</code></dt><dd>The product import version: two products, or a product in the file and one in the store, would get the same URL key. Check 2 lists products sharing a key. A similar message names a category with its ID.</dd></dl>
     <h2>Check it step by step</h2>
     <p class="callout">These queries only read data. Run them on a copy of your database if you can, or ask your developer to. If your tables have a prefix (set in <code>app/etc/env.php</code>), add it to each table name.</p>
     <h3>1. Who owns the path?</h3>

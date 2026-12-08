@@ -43,6 +43,8 @@
     <h1>Why are Magento order confirmation emails not being sent?</h1>
     <p class="byline">By <a href="https://www.linkedin.com/in/gaurav-harsh-2285b7118/" rel="author">Gaurav Harsh</a>, Magento developer · 26 November 2026 · Magento Open Source and Adobe Commerce 2.4</p>
     <p class="answer"><b>Short answer:</b> Each order records whether an email should be sent and whether it was. With asynchronous sending on, emails only go out when cron runs. With email communications disabled, nothing goes out at all.</p>
+    <h2>Error messages and what they mean</h2>
+    <dl class="errors"><dt><code>The order confirmation email is not sent</code></dt><dd>Shown on the admin order page when the order's <code>email_sent</code> flag isn't set: it's waiting for cron (asynchronous sending), sending failed, or emails are disabled. Checks 1 and 2.</dd><dt><code>The order confirmation email was sent</code></dt><dd>Magento handed the email to the mail server. If the customer never got it, the problem is after Magento: SMTP settings, spam filters, or SPF/DKIM on your sending domain.</dd><dt><code>Transport error: Unable to send mail at this time.</code></dt><dd>In the logs when the mail server can't be reached or refuses the message. Check the SMTP host, port and credentials, or the server's sendmail.</dd></dl>
     <h2>Check it step by step</h2>
     <p class="callout">These queries only read data. Run them on a copy of your database if you can, or ask your developer to. If your tables have a prefix (set in <code>app/etc/env.php</code>), add it to each table name.</p>
     <h3>1. Orders waiting for their email</h3>

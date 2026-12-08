@@ -43,6 +43,8 @@
     <h1>How do I find and unlock locked Magento customer accounts?</h1>
     <p class="byline">By <a href="https://www.linkedin.com/in/gaurav-harsh-2285b7118/" rel="author">Gaurav Harsh</a>, Magento developer · 26 November 2026 · Magento Open Source and Adobe Commerce 2.4</p>
     <p class="answer"><b>Short answer:</b> After too many failed logins, Magento locks the account until <code>lock_expires</code>. List those accounts with one query and unlock them from the customer page.</p>
+    <h2>Error messages and what they mean</h2>
+    <dl class="errors"><dt><code>The account sign-in was incorrect or your account is disabled temporarily. Please wait and try again later.</code></dt><dd>The storefront shows this both for a wrong password and for a locked account, so customers can't tell which. The first query below shows whether the account is locked and until when.</dd><dt><code>The account is locked.</code></dt><dd>Returned by the API and GraphQL login (customer token) for a locked account.</dd><dt><code>Invalid login or password.</code></dt><dd>Wrong email or password from the checkout pop-up login and the API. Repeated attempts lock the account; the second query shows recent failures.</dd></dl>
     <h2>Check it step by step</h2>
     <p class="callout">These queries only read data. Run them on a copy of your database if you can, or ask your developer to. If your tables have a prefix (set in <code>app/etc/env.php</code>), add it to each table name.</p>
     <h3>Accounts locked right now</h3>

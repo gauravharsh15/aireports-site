@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magento 2 order grid not updating or missing new orders – causes and fix (SQL)</title>
+  <meta name="description" content="New orders missing from Sales › Orders, or an old status in the grid? How sales_order_grid is filled, asynchronous indexing and its cron job, with SQL to find every out-of-date row.">
+  <link rel="canonical" href="https://gauravextensions.com/magento-troubleshooting/order-grid-not-updating/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Magento 2 order grid not updating or missing new orders – causes and fix (SQL)">
+  <meta property="og:description" content="New orders missing from Sales › Orders, or an old status in the grid? How sales_order_grid is filled, asynchronous indexing and its cron job, with SQL to find every out-of-date row.">
+  <meta property="og:url" content="https://gauravextensions.com/magento-troubleshooting/order-grid-not-updating/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:image" content="https://gauravextensions.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Magento 2 troubleshooting", "item": "https://gauravextensions.com/magento-troubleshooting/"}, {"@type": "ListItem", "position": 2, "name": "Why is the Magento order grid not updating?", "item": "https://gauravextensions.com/magento-troubleshooting/order-grid-not-updating/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why is the Magento order grid not updating?", "description": "New orders missing from Sales › Orders, or an old status in the grid? How sales_order_grid is filled, asynchronous indexing and its cron job, with SQL to find every out-of-date row.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Person", "name": "Gaurav Harsh", "url": "https://www.linkedin.com/in/gaurav-harsh-2285b7118/"}, "publisher": {"@type": "Organization", "name": "Gaurav Extensions", "url": "https://gauravextensions.com/"}, "mainEntityOfPage": "https://gauravextensions.com/magento-troubleshooting/order-grid-not-updating/"}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo-mark.svg" alt="" width="28" height="28">AI Reports</a>
+    <nav class="nav">
+      <a href="/#how">How it works</a>
+      <a href="/#security">Security</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/guides/">Guides</a>
+      <a href="/docs.html">Docs</a>
+      <a class="btn btn-primary nav-cta" href="/#watch">Watch the tour</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="prose guide">
+    <p class="crumbs"><a href="/magento-troubleshooting/">Magento 2 troubleshooting</a> › Orders</p>
+    <h1>Why is the Magento order grid not updating?</h1>
+    <p class="byline">By <a href="https://www.linkedin.com/in/gaurav-harsh-2285b7118/" rel="author">Gaurav Harsh</a>, Magento developer · 9 December 2026 · Magento Open Source and Adobe Commerce 2.4</p>
+    <p class="answer"><b>Short answer:</b> The <b>Sales › Orders</b> grid doesn't read <code>sales_order</code>; it reads its own copy, <code>sales_order_grid</code>. Normally Magento rewrites an order's grid row every time the order is saved. With <b>Asynchronous indexing</b> on, a cron job (<code>sales_grid_order_async_insert</code>, every minute) copies new and changed orders instead. So the grid falls behind when that cron job isn't running, or when an import or integration changes <code>sales_order</code> without going through Magento.</p>
+    <p>If new orders are missing, start with checks 1 and 3. If an order is there but shows an old status or total, start with check 2.</p>
+    <h2>Check it step by step</h2>
+    <p class="callout">These queries only read data. Run them on a copy of your database if you can, or ask your developer to. If your tables have a prefix (set in <code>app/etc/env.php</code>), add it to each table name.</p>
+    <h3>1. Orders missing from the grid</h3>
+<p>Works on Magento Open Source and Adobe Commerce:</p>
+<pre><code>SELECT o.entity_id, o.increment_id, o.status, o.created_at
+FROM sales_order o
+LEFT JOIN sales_order_grid g ON g.entity_id = o.entity_id
+WHERE g.entity_id IS NULL
+ORDER BY o.entity_id DESC
+LIMIT 50;</code></pre>
+    <p>Any row here is an order you can't find in the admin grid, though it exists and can be opened by its URL.</p>
+    <h3>2. Grid rows that are out of date</h3>
+<p>Works on Magento Open Source and Adobe Commerce:</p>
+<pre><code>SELECT o.increment_id, o.status, g.status AS grid_status,
+       o.base_grand_total, g.base_grand_total AS grid_total,
+       o.updated_at, g.updated_at AS grid_updated_at
+FROM sales_order o
+JOIN sales_order_grid g ON g.entity_id = o.entity_id
+WHERE NOT (o.status &lt;=&gt; g.status)
+   OR o.base_grand_total &lt;&gt; g.base_grand_total
+   OR o.updated_at &gt; g.updated_at
+ORDER BY o.updated_at DESC
+LIMIT 50;</code></pre>
+    <p>Orders changed after their grid row was written. A status changed by an ERP or a SQL script usually shows up here.</p>
+    <h3>3. Is asynchronous indexing on, and is its cron job running?</h3>
+<p>Works on Magento Open Source and Adobe Commerce:</p>
+<pre><code>SELECT path, scope, scope_id, value
+FROM core_config_data
+WHERE path = &#x27;dev/grid/async_indexing&#x27;;
+
+SELECT job_code, status, scheduled_at, executed_at, finished_at, messages
+FROM cron_schedule
+WHERE job_code = &#x27;sales_grid_order_async_insert&#x27;
+ORDER BY schedule_id DESC
+LIMIT 10;</code></pre>
+    <p>No row in the first result means the default: off. With it on, the job should finish with <i>success</i> every minute; nothing recent means <a href="/magento-troubleshooting/cron-not-running/">cron isn't running</a>.</p>
+    <h2>How to fix it</h2>
+    <ul><li>Asynchronous indexing on: get cron running again. On its next run, <code>sales_grid_order_async_insert</code> adds every missing order and refreshes every changed one. Nothing else is needed.</li><li>Asynchronous indexing off and only a few orders wrong: open each order and add a comment. That saves the order, and the save rewrites its grid row.</li><li>Many orders missing, or an integration that writes to <code>sales_order</code> directly: switch asynchronous indexing on, so cron keeps the grid in step whatever wrote the order. <pre><code>bin/magento config:set dev/grid/async_indexing 1
+bin/magento cache:flush</code></pre> In production mode the setting is hidden in the admin (<b>Stores › Configuration › Advanced › Developer › Grid Settings</b>), so use the command. Busy stores often leave it on.</li><li>Don't insert rows into <code>sales_order_grid</code> by hand: the grid also pulls in names, addresses and the payment method, and Magento writes the row itself.</li></ul>
+    <h2>Good to know</h2>
+    <ul><li>Invoices, shipments and credit memos have their own grid tables (<code>sales_invoice_grid</code>, <code>sales_shipment_grid</code>, <code>sales_creditmemo_grid</code>) and cron jobs (<code>sales_grid_order_invoice_async_insert</code> and so on), so the same checks apply to them.</li><li>An order written straight into <code>sales_order</code> with SQL never triggers Magento's save, so with asynchronous indexing off it never reaches the grid.</li></ul>
+
+    <aside class="shortcut">
+      <p class="shortcut-kicker">The quick way</p>
+      <p>Ask <a href="/">AI Reports</a> in plain English, from the Magento admin:</p>
+      <p class="shortcut-q">“Which orders from the last 7 days are missing from the order grid?”</p>
+      <p>You get the list as a table you can download as CSV. It runs read-only on your own store, in Table + CSV mode, in under a minute. No SQL needed.</p>
+      <p><a class="btn btn-primary" href="/">See how AI Reports works</a></p>
+    </aside>
+    <h2>Related</h2>
+    <ul class="related"><li><a href="/magento-troubleshooting/order-emails-not-sent/">Why are Magento order confirmation emails not being sent?</a></li><li><a href="/magento-troubleshooting/salable-quantity-zero/">Why is salable quantity 0 when the product has stock?</a></li><li><a href="/magento-troubleshooting/indexer-stuck-processing/">“One or more indexers are invalid” or “Reindex required”: how do I fix a stuck Magento indexer?</a></li><li><a href="/magento-troubleshooting/cron-not-running/">How do I check if Magento cron is running?</a></li><li><a href="/magento-troubleshooting/product-url-404-missing-url-rewrite/">Why does a Magento product URL return 404?</a></li><li><a href="/magento-troubleshooting/configurable-product-out-of-stock/">Why does a configurable product show out of stock when its variants are in stock?</a></li><li><a href="/magento-database/sales-order/">The <code>sales_order</code> table explained</a></li><li><a href="/magento-database/sales-order-grid/">The <code>sales_order_grid</code> table explained</a></li><li><a href="/magento-database/core-config-data/">The <code>core_config_data</code> table explained</a></li></ul>
+
+    <div class="author">
+      <img src="/images/gaurav.jpg" alt="Gaurav Harsh" width="56" height="56" loading="lazy">
+      <p><b>Gaurav Harsh</b> is a Magento developer who works on large Adobe Commerce stores and builds <a href="/">AI Reports</a>, a Magento extension for asking your store's data questions in plain English. <a href="https://www.linkedin.com/in/gaurav-harsh-2285b7118/">LinkedIn</a></p>
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gaurav Extensions</span>
+    <nav>
+      <a href="/guides/">Guides</a>
+      <a href="/docs.html">Docs</a>
+      <a href="/releases/">Releases</a>
+      <a href="/user-guide/">User guide</a>
+      <a href="/licence.html">Licence</a>
+      <a href="/privacy.html">Privacy</a>
+      <a data-contact href="#">Contact</a>
+    </nav>
+    <div class="tm">Magento and Adobe Commerce are trademarks of Adobe Inc. AI Reports is not affiliated with or endorsed by Adobe.</div>
+  </div>
+</footer>
+<script src="/site.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b4a12f6e374f441fac19fbee0a9a2779"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

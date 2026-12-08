@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magento 2 reports not updating or empty, and Advanced Reporting not working – fix</title>
+  <meta name="description" content="Magento 2 sales reports empty or stuck on an old date? Which reports wait for nightly statistics, how to refresh them, which orders they leave out, and why Advanced Reporting shows nothing.">
+  <link rel="canonical" href="https://gauravextensions.com/magento-troubleshooting/magento-reports-not-updating/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Magento 2 reports not updating or empty, and Advanced Reporting not working – fix">
+  <meta property="og:description" content="Magento 2 sales reports empty or stuck on an old date? Which reports wait for nightly statistics, how to refresh them, which orders they leave out, and why Advanced Reporting shows nothing.">
+  <meta property="og:url" content="https://gauravextensions.com/magento-troubleshooting/magento-reports-not-updating/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:image" content="https://gauravextensions.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Magento 2 troubleshooting", "item": "https://gauravextensions.com/magento-troubleshooting/"}, {"@type": "ListItem", "position": 2, "name": "Why are Magento reports empty or out of date?", "item": "https://gauravextensions.com/magento-troubleshooting/magento-reports-not-updating/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why are Magento reports empty or out of date?", "description": "Magento 2 sales reports empty or stuck on an old date? Which reports wait for nightly statistics, how to refresh them, which orders they leave out, and why Advanced Reporting shows nothing.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Person", "name": "Gaurav Harsh", "url": "https://www.linkedin.com/in/gaurav-harsh-2285b7118/"}, "publisher": {"@type": "Organization", "name": "Gaurav Extensions", "url": "https://gauravextensions.com/"}, "mainEntityOfPage": "https://gauravextensions.com/magento-troubleshooting/magento-reports-not-updating/"}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo-mark.svg" alt="" width="28" height="28">AI Reports</a>
+    <nav class="nav">
+      <a href="/#how">How it works</a>
+      <a href="/#security">Security</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/guides/">Guides</a>
+      <a href="/docs.html">Docs</a>
+      <a class="btn btn-primary nav-cta" href="/#watch">Watch the tour</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="prose guide">
+    <p class="crumbs"><a href="/magento-troubleshooting/">Magento 2 troubleshooting</a> › Reports</p>
+    <h1>Why are Magento reports empty or out of date?</h1>
+    <p class="byline">By <a href="https://www.linkedin.com/in/gaurav-harsh-2285b7118/" rel="author">Gaurav Harsh</a>, Magento developer · 9 December 2026 · Magento Open Source and Adobe Commerce 2.4</p>
+    <p class="answer"><b>Short answer:</b> Most reports under <b>Reports › Sales</b> don't read your orders directly. They read summary tables that cron rebuilds every night at midnight. If cron isn't running, or the statistics were never refreshed, the report is empty or stops at an old date; the notice at the top says when it was <i>Last updated</i>. <b>Advanced Reporting</b> is different again: a hosted Adobe service that only shows data when your store meets its requirements.</p>
+    <p>Start with the <i>Last updated</i> date at the top of the report, then check 1. For Advanced Reporting, go straight to check 4.</p>
+    <h2>Which reports are live, and which wait for statistics</h2>
+    <table>
+      <thead><tr><th>Report</th><th>Where the numbers come from</th></tr></thead>
+      <tbody>
+        <tr><td><b>Sales</b> › Orders, Tax, Invoiced, Shipping, Refunds, Coupons</td><td>Summary tables, rebuilt nightly by cron</td></tr>
+        <tr><td><b>Products</b> › Bestsellers</td><td>Summary table, rebuilt nightly by cron</td></tr>
+        <tr><td><b>Products</b> › Views</td><td>Summary table, rebuilt <b>only</b> when you click Refresh Statistics (no nightly job)</td></tr>
+        <tr><td><b>Products</b> › Ordered, Low Stock, Downloads</td><td>Live</td></tr>
+        <tr><td><b>Customers</b> › Order Total, Order Count, New</td><td>Live</td></tr>
+        <tr><td><b>Marketing</b> › Products in Cart, Abandoned Carts, Search Terms</td><td>Live</td></tr>
+        <tr><td><b>Reviews</b> › By Customers, By Products</td><td>Live</td></tr>
+        <tr><td><b>Business Intelligence</b> › Advanced Reporting</td><td>Adobe's hosted service, fed by a data export from your store (cron job <code>analytics_collect_data</code>)</td></tr>
+      </tbody>
+    </table>
+    <h2>Error messages and what they mean</h2>
+    <dl class="errors"><dt><code>Last updated: [date]. To refresh last day&#x27;s statistics, click here.</code></dt><dd>Shown at the top of every statistics report. The date is when its summary table was last rebuilt; orders after it aren't in the report yet. A date days ago means the nightly job isn't running (check 2).</dd><dt><code>Last updated: Never.</code></dt><dd>That report's statistics have never been built, so it's empty whatever your orders say. Refresh them once (see the fix below).</dd></dl>
+    <h2>Check it step by step</h2>
+    <p class="callout">These queries only read data. Run them on a copy of your database if you can, or ask your developer to. If your tables have a prefix (set in <code>app/etc/env.php</code>), add it to each table name.</p>
+    <h3>1. When each report was last rebuilt</h3>
+<p>Works on Magento Open Source and Adobe Commerce:</p>
+<pre><code>SELECT flag_code, last_update
+FROM flag
+WHERE flag_code LIKE &#x27;report\_%&#x27;
+ORDER BY flag_code;</code></pre>
+    <p><code>report_order_aggregated</code> is <b>Sales › Orders</b>, <code>report_bestsellers_aggregated</code> is <b>Bestsellers</b>, <code>report_product_viewed_aggregated</code> is <b>Views</b>, and so on. A missing row means that report was never refreshed.</p>
+    <h3>2. Did the nightly jobs run?</h3>
+<p>Works on Magento Open Source and Adobe Commerce:</p>
+<pre><code>SELECT job_code, status, scheduled_at, finished_at, messages
+FROM cron_schedule
+WHERE job_code LIKE &#x27;aggregate\_sales\_report\_%&#x27;
+ORDER BY schedule_id DESC
+LIMIT 20;</code></pre>
+    <p>Each <code>aggregate_sales_report_*</code> job should show <i>success</i> shortly after midnight. Nothing here, or only <i>error</i> and <i>missed</i>, means <a href="/magento-troubleshooting/cron-not-running/">cron isn't running</a> properly.</p>
+    <h3>3. Report totals next to your real orders</h3>
+<p>Works on Magento Open Source and Adobe Commerce:</p>
+<pre><code>SELECT period, SUM(orders_count) AS orders_in_report
+FROM sales_order_aggregated_created
+WHERE store_id = 0
+  AND period &gt;= CURDATE() - INTERVAL 7 DAY
+GROUP BY period
+ORDER BY period;
+
+SELECT DATE(created_at) AS day_utc, state, COUNT(*) AS orders
+FROM sales_order
+WHERE created_at &gt;= CURDATE() - INTERVAL 7 DAY
+GROUP BY day_utc, state
+ORDER BY day_utc, state;</code></pre>
+    <p><code>store_id = 0</code> rows are the all-store totals the report shows by default. The Orders report leaves out orders that are still <i>new</i> or <i>pending_payment</i>, and it counts days in the store's time zone while <code>created_at</code> is UTC, so small differences near midnight are normal.</p>
+    <h3>4. Is the store ready for Advanced Reporting?</h3>
+<p>Works on Magento Open Source and Adobe Commerce:</p>
+<pre><code>SELECT path, scope, scope_id,
+       IF(path = &#x27;analytics/general/token&#x27;, &#x27;(set)&#x27;, value) AS value
+FROM core_config_data
+WHERE path IN (&#x27;analytics/subscription/enabled&#x27;, &#x27;analytics/general/token&#x27;,
+               &#x27;currency/options/base&#x27;, &#x27;web/secure/base_url&#x27;);
+
+SELECT COUNT(DISTINCT base_currency_code) AS base_currencies_ever
+FROM sales_order;
+
+SELECT job_code, status, scheduled_at, finished_at, messages
+FROM cron_schedule
+WHERE job_code LIKE &#x27;analytics\_%&#x27;
+ORDER BY schedule_id DESC
+LIMIT 10;</code></pre>
+    <p>Advanced Reporting needs the subscription enabled, a token row (Magento gets it from Adobe after signing up), one base currency across your whole order history (<code>base_currencies_ever</code> = 1), a public HTTPS base URL, and the <code>analytics_*</code> cron jobs succeeding. The first data can take up to 24 hours to appear.</p>
+    <h2>How to fix it</h2>
+    <ul><li>Refresh now: <b>Reports › Statistics › Refresh Statistics</b>, tick the reports, then choose <b>Refresh Lifetime Statistics</b> (rebuilds all history; slow on large stores) or <b>Refresh Statistics for the Last Day</b> from the actions list.</li><li>Keep them current: the nightly <code>aggregate_sales_report_*</code> jobs need cron. Once cron runs again, each report catches up at the next midnight.</li><li><b>Views</b> has no nightly job, so refresh it by hand whenever you look at it.</li><li>Advanced Reporting: fix whatever check 4 shows, then wait up to 24 hours. If the store has ever used more than one base currency, Adobe doesn't support Advanced Reporting for it at all. Adobe's own <a href="https://experienceleague.adobe.com/en/docs/commerce-knowledge-base/kb/troubleshooting/miscellaneous/magento-advanced-reporting-troubleshooter" rel="nofollow noopener">Advanced Reporting troubleshooter</a> walks through the rest.</li></ul>
+    <h2>Good to know</h2>
+    <ul><li>Refreshing lifetime statistics on a big store rebuilds every summary table from all orders; run it outside busy hours.</li><li>The built-in reports only slice by date, store and status. For anything else (per customer group, per attribute, per payment method) you need SQL, or a tool that writes it for you.</li></ul>
+
+    <aside class="shortcut">
+      <p class="shortcut-kicker">The quick way</p>
+      <p>Ask <a href="/">AI Reports</a> in plain English, from the Magento admin:</p>
+      <p class="shortcut-q">“How many orders and how much revenue did each store view take last month?”</p>
+      <p>You get the answer in a sentence, with the numbers and the query it ran. It runs read-only on your own store, in Answer mode, in under a minute. No SQL needed.</p>
+      <p><a class="btn btn-primary" href="/">See how AI Reports works</a></p>
+    </aside>
+    <h2>Related</h2>
+    <ul class="related"><li><a href="/magento-troubleshooting/salable-quantity-zero/">Why is salable quantity 0 when the product has stock?</a></li><li><a href="/magento-troubleshooting/indexer-stuck-processing/">“One or more indexers are invalid” or “Reindex required”: how do I fix a stuck Magento indexer?</a></li><li><a href="/magento-troubleshooting/cron-not-running/">How do I check if Magento cron is running?</a></li><li><a href="/magento-troubleshooting/product-url-404-missing-url-rewrite/">Why does a Magento product URL return 404?</a></li><li><a href="/magento-troubleshooting/configurable-product-out-of-stock/">Why does a configurable product show out of stock when its variants are in stock?</a></li><li><a href="/magento-troubleshooting/product-not-in-category-page/">Why doesn&#x27;t a product show on its category page?</a></li><li><a href="/magento-database/sales-order/">The <code>sales_order</code> table explained</a></li><li><a href="/magento-database/core-config-data/">The <code>core_config_data</code> table explained</a></li></ul>
+
+    <div class="author">
+      <img src="/images/gaurav.jpg" alt="Gaurav Harsh" width="56" height="56" loading="lazy">
+      <p><b>Gaurav Harsh</b> is a Magento developer who works on large Adobe Commerce stores and builds <a href="/">AI Reports</a>, a Magento extension for asking your store's data questions in plain English. <a href="https://www.linkedin.com/in/gaurav-harsh-2285b7118/">LinkedIn</a></p>
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gaurav Extensions</span>
+    <nav>
+      <a href="/guides/">Guides</a>
+      <a href="/docs.html">Docs</a>
+      <a href="/releases/">Releases</a>
+      <a href="/user-guide/">User guide</a>
+      <a href="/licence.html">Licence</a>
+      <a href="/privacy.html">Privacy</a>
+      <a data-contact href="#">Contact</a>
+    </nav>
+    <div class="tm">Magento and Adobe Commerce are trademarks of Adobe Inc. AI Reports is not affiliated with or endorsed by Adobe.</div>
+  </div>
+</footer>
+<script src="/site.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b4a12f6e374f441fac19fbee0a9a2779"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -230,4 +230,22 @@ const reduceMotion = (() => {
   v.controls = false;
   v.addEventListener("click", () => { if (v.paused && !v.controls) play(); });
   v.addEventListener("play", () => { fig.classList.add("playing"); v.controls = true; });
+
+  // Count plays and full watches in Cloudflare Web Analytics as views of /watch/played/ and
+  // /watch/finished/. A hidden frame loads that tiny page, which runs the same snippet: no cookies,
+  // nothing per person. Changing this page's URL instead would also count the homepage again.
+  // Browsers only start sound-on playback after a press, so link scanners never get counted.
+  const sent = new Set();
+  const count = (what) => {
+    if (sent.has(what)) return;
+    sent.add(what);
+    const f = document.createElement("iframe");
+    f.src = "/watch/" + what + "/";
+    f.hidden = true;
+    f.tabIndex = -1;
+    f.setAttribute("aria-hidden", "true");
+    document.body.appendChild(f);
+  };
+  v.addEventListener("play", () => count("played"));
+  v.addEventListener("ended", () => count("finished"));
 })();

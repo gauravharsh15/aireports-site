@@ -427,6 +427,10 @@ details p { color: var(--text-2); margin: 0 0 22px; max-width: 46em; }
 .shortcut .btn-primary { color: #fff; }
 .shortcut .btn-primary:hover { color: #fff; text-decoration: none; }
 .related { padding-left: 20px; }
+.errors { margin: 14px 0 8px; }
+.errors dt { margin: 18px 0 6px; }
+.errors dt code { white-space: normal; word-break: break-word; }
+.errors dd { margin: 0 0 0 2px; color: var(--text-2); }
 .related li { margin: 6px 0; }
 .author { display: flex; gap: 14px; align-items: flex-start; border-top: 1px solid var(--border); padding-top: 22px; margin-top: 44px; }
 .author img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: 0 0 56px; }
@@ -447,6 +451,12 @@ details p { color: var(--text-2); margin: 0 0 22px; max-width: 46em; }
 .allcols table { font-size: 13.5px; }
 .prose .caption-note { font-size: 14px; color: var(--text-3); }
 .more-links { margin: 26px 0 0; color: var(--text-2); }
+.more-links.small { margin-top: 14px; font-size: 14.5px; }
+.guide-links { list-style: none; padding: 0; margin: 14px auto 0; max-width: 860px; columns: 2 300px; column-gap: 28px; text-align: left; }
+.guide-links li { break-inside: avoid; margin: 0; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+.guide-links a { color: var(--text); text-decoration: none; }
+.guide-links a:hover { color: var(--accent); text-decoration: underline; }
+.guide-links a::after { content: " →"; color: var(--text-3); }
 .release { border-top: 1px solid var(--border); margin-top: 34px; }
 .release h2 { margin-top: 28px; }
 .release-date { font-size: 16px; font-weight: 500; color: var(--text-3); letter-spacing: 0; margin-left: 10px; }

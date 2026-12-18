@@ -249,3 +249,22 @@ const reduceMotion = (() => {
   v.addEventListener("play", () => count("played"));
   v.addEventListener("ended", () => count("finished"));
 })();
+
+// Copy buttons next to install commands.
+document.querySelectorAll("[data-copy]").forEach((b) => {
+  b.addEventListener("click", async () => {
+    const code = b.parentElement.querySelector("code");
+    try {
+      await navigator.clipboard.writeText(code.textContent.trim());
+      b.textContent = "Copied";
+    } catch {
+      const r = document.createRange();
+      r.selectNodeContents(code);
+      const s = getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      b.textContent = "Selected";
+    }
+    setTimeout(() => (b.textContent = "Copy"), 1600);
+  });
+});

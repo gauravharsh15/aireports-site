@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LogMonitor for Magento 2 | Free var/log error dashboard and alerts</title>
+  <meta name="description" content="Free, open-source Magento 2 module: reads var/log every 5 minutes, groups repeated errors into one admin list with counts, and e-mails each new error to your developers once. Safe limits for production.">
+  <link rel="canonical" href="https://gauravextensions.com/log-monitor/">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LogMonitor for Magento 2 | Free var/log error dashboard and alerts">
+  <meta property="og:description" content="Free, open-source Magento 2 module: reads var/log every 5 minutes, groups repeated errors into one admin list with counts, and e-mails each new error to your developers once. Safe limits for production.">
+  <meta property="og:url" content="https://gauravextensions.com/log-monitor/">
+  <meta property="og:image" content="https://gauravextensions.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LogMonitor", "alternateName": "Gaurav Log Monitor for Magento 2", "description": "Free, open-source Magento 2 module: reads var/log every 5 minutes, groups repeated errors into one admin list with counts, and e-mails each new error to your developers once. Safe limits for production.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Magento Open Source 2.4, Adobe Commerce 2.4", "softwareVersion": "1.3.0", "license": "https://opensource.org/license/osl-3-0-php", "url": "https://gauravextensions.com/log-monitor/", "downloadUrl": "https://packagist.org/packages/gauravharsh/module-log-monitor", "author": {"@type": "Person", "name": "Gaurav Harsh", "url": "https://www.linkedin.com/in/gaurav-harsh-2285b7118/"}, "publisher": {"@type": "Organization", "name": "Gaurav Extensions", "url": "https://gauravextensions.com/", "logo": "https://gauravextensions.com/apple-touch-icon.png"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo-mark.svg" alt="" width="28" height="28">Gaurav Extensions</a>
+    <nav class="nav">
+      <a href="/ai-reports/">AI Reports</a>
+      <a href="/log-monitor/">LogMonitor</a>
+      <a href="/guides/">Guides</a>
+      <a href="/docs.html">Docs</a>
+      <a class="btn btn-primary nav-cta" href="/ai-reports/#watch">Watch the tour</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ======================= HERO ======================= -->
+  <section class="hero">
+    <span class="blob blob-1" aria-hidden="true"></span>
+    <span class="blob blob-2" aria-hidden="true"></span>
+    <div class="wrap">
+      <span class="pill-note rise" style="--d:.05s"><b>1.3.0</b>Free and open source for Magento 2.4</span>
+      <h1 class="rise" style="--d:.12s">Your Magento logs, <span>as one error list.</span></h1>
+      <p class="lead rise" style="--d:.22s">LogMonitor reads var/log every 5 minutes, groups repeated errors into one row with a count, and e-mails each new error to your developers once. No more scrolling through gigabytes of exception.log to find what's actually new.</p>
+      <div class="rise" style="--d:.3s">
+        <div class="cmd cmd-lg"><code>composer require gauravharsh/module-log-monitor</code><button type="button" data-copy aria-label="Copy the command">Copy</button></div>
+        <div class="cta-row" style="margin-top:18px">
+          <a class="btn btn-primary" href="#install">Install steps <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="https://github.com/gauravharsh15/magento-2-logs-monitor" rel="noopener" target="_blank">View on GitHub</a>
+        </div>
+      </div>
+      <ul class="trust rise" style="--d:.38s">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No licence key or account</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No calls to any outside service</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Magento 2.4.4 to 2.4.9</li>
+      </ul>
+
+      <figure class="shot hero-shot reveal">
+        <div class="mk" role="img" aria-label="Illustration: the Log Monitor Alerts grid in the Magento admin, listing five grouped errors with severity, log file, message, occurrence count, e-mail status and last seen time.">
+          <div class="mk-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mk-url">shop.example.com/admin/logmonitor/alerts</span></div>
+          <div class="mk-admin" aria-hidden="true">
+            <div class="mk-side"><span>Dashboard</span><span>Sales</span><span>Catalog</span><span>Reports</span><span class="on">System</span></div>
+            <div class="mk-page">
+              <div class="mk-admin-head"><div class="m-title">System Log Alerts (Deduplicated)</div><div class="m-actions"><span class="m-btn m-btn-sm m-hide-sm">Filters</span><span class="m-meta">5 records found</span></div></div>
+              <div class="m-table-wrap"><table class="m-table lm-table">
+                <thead><tr><th>Severity</th><th>Log File</th><th>Error Output</th><th class="n">Occurrences</th><th class="m-hide-sm">Email Status</th><th class="m-hide-sm">Last Seen</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="sev crit">CRITICAL</span></td><td>exception.log</td><td class="msg">Magento\Framework\Exception\MailException: Incorrect authentication data</td><td class="n">412</td><td class="m-hide-sm">Emailed</td><td class="m-hide-sm">18 Dec, 09:40</td></tr>
+                    <tr><td><span class="sev err">ERROR</span></td><td>system.log</td><td class="msg">Unable to resolve the source file for 'frontend/Vendor/theme/en_US/images/loader.gif'</td><td class="n">1,286</td><td class="m-hide-sm">Emailed</td><td class="m-hide-sm">18 Dec, 09:35</td></tr>
+                    <tr><td><span class="sev err">ERROR</span></td><td>payment.log</td><td class="msg">Capture failed for order 000184213: gateway timeout after 30 s</td><td class="n">37</td><td class="m-hide-sm">Emailed</td><td class="m-hide-sm">18 Dec, 09:20</td></tr>
+                    <tr><td><span class="sev warn">WARNING</span></td><td>system.log</td><td class="msg">Can't check requested quantity for products without Source Items support.</td><td class="n">64</td><td class="m-hide-sm">Pending</td><td class="m-hide-sm">18 Dec, 08:55</td></tr>
+                    <tr><td><span class="sev err">ERROR</span></td><td>cron.log</td><td class="msg">Cron Job indexer_reindex_all_invalid has an error: SQLSTATE[HY000]: 1205 Lock wait timeout exceeded</td><td class="n">9</td><td class="m-hide-sm">Pending</td><td class="m-hide-sm">18 Dec, 03:05</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Illustration with sample data</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ======================= WHAT IT DOES ======================= -->
+  <section id="features" class="tight">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="label"><b>01</b> / What it does</span>
+        <h2>Built to run on production, <span>quietly.</span></h2>
+        <p class="section-lead">It was written for large stores where var/log grows to gigabytes and the error that matters is buried under thousands of repeats.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card reveal" style="--d:0.00s"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><path d="m17 15 3 3-3 3"/></svg></div><h3>Reads only what's new</h3><p>It remembers where it stopped in each file and reads only the lines added since. On a 40 MB log, 16 MB is read in under 0.2 seconds with under 0.1 MB of extra memory.</p></div>
+        <div class="card reveal" style="--d:0.06s"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="11" width="18" height="5" rx="1.5" opacity=".5"/><path d="M7 20h10"/></svg></div><h3>One row per error</h3><p>A stack trace stays with the line that started it. Numbers, IDs and e-mail addresses are ignored when grouping, so “Order 1001 failed” and “Order 1002 failed” are one alert with a count of 2.</p></div>
+        <div class="card reveal" style="--d:0.12s"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><h3>E-mailed once</h3><p>Each new error is e-mailed once, when it first appears; after that only its count goes up. Repeat e-mails for recurring errors are optional, at most once per interval you set.</p></div>
+        <div class="card reveal" style="--d:0.00s"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Limits that protect the server</h3><p>Each run reads at most 64 MB and stops after 60 seconds, and at most 10,000 distinct alerts are kept. When a limit is hit it records less rather than loading the server.</p></div>
+        <div class="card reveal" style="--d:0.06s"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Its own cron group</h3><p>The scan runs every 5 minutes in a separate cron group and process, so a long first scan never holds up your other cron jobs.</p></div>
+        <div class="card reveal" style="--d:0.12s"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></div><h3>Rotation and dated files</h3><p>A rotated or truncated log is recognised, and exception-2026-11-09.log counts under exception.log, so tomorrow's file doesn't turn a known error into a new one.</p></div>
+      </div>
+
+      <div class="feature flip" style="margin-top:48px">
+        <div class="feature-text reveal">
+          <span class="kicker">Alert e-mails</span>
+          <h3>Your developers hear about new errors first.</h3>
+          <p>Alerts go to the addresses you list, sorted by severity, with up to 50 per e-mail and at most one e-mail an hour. If no address is set, nothing is sent: there's deliberately no fallback to the store contact address, which is often a customer-service inbox.</p>
+          <ul class="ticks">
+            <li><b>The store's domain</b> leads the subject, so production and staging alerts are easy to tell apart</li>
+            <li><b>View Trace</b> in the admin opens the full entry for any alert</li>
+            <li><b>Old alerts are cleaned up</b> after 30 days without a repeat (you can change it)</li>
+          </ul>
+        </div>
+        <figure class="shot reveal" style="--d:.1s">
+          <div class="mk mail" role="img" aria-label="Illustration: an alert e-mail with the subject Log Monitor: 2 errors need attention, listing two new errors with their log file and count.">
+            <div class="mk-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mk-url">Inbox</span></div>
+            <div aria-hidden="true">
+              <div class="mail-head"><b>🚨 [shop.example.com] Log Monitor: 2 error(s) need attention</b>To: dev-team@example.com · Store: https://shop.example.com/</div>
+              <div class="mail-body">
+                <div class="mail-item"><div class="mail-item-top"><span class="tag-new">NEW</span><span class="sev crit">CRITICAL</span>exception.log · 412 occurrences</div><code>Magento\Framework\Exception\MailException: Incorrect authentication data</code></div>
+                <div class="mail-item"><div class="mail-item-top"><span class="tag-new">NEW</span><span class="sev err">ERROR</span>payment.log · 37 occurrences</div><code>Capture failed for order 000184213: gateway timeout after 30 s</code></div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Illustration with sample data</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= INSTALL ======================= -->
+  <section id="install" class="tight">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="label"><b>02</b> / Install</span>
+        <h2>Five commands. <span>No key.</span></h2>
+        <p class="section-lead">Then add your developers' addresses under <b>Stores › Configuration › Gaurav Extensions › Log Monitor</b>. Alerts appear under <b>System › Log Monitor Alerts</b>.</p>
+        <p class="fine">If your crontab runs <code>cron:run</code> with a <code>--group</code> filter, add <code>--group=gaurav_logmonitor</code>. A plain <code>bin/magento cron:run</code> already covers it.</p>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <pre class="cmd-block"><code>composer require gauravharsh/module-log-monitor
+bin/magento module:enable Gaurav_LogMonitor
+bin/magento setup:upgrade
+bin/magento setup:di:compile
+bin/magento cache:flush</code></pre>
+        <ul class="req" style="margin-top:22px">
+          <li><b>Magento</b><span>Open Source or Adobe Commerce 2.4.4 to 2.4.9</span></li>
+          <li><b>PHP</b><span>8.1 to 8.5, whichever your Magento supports</span></li>
+          <li><b>Database</b><span>MySQL 8.0 / 8.4, MariaDB 10.4+</span></li>
+          <li><b>Licence</b><span>Open source, OSL-3.0</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FAQ ======================= -->
+  <section id="faq" class="tight">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="label"><b>03</b> / Questions</span>
+        <h2>Before you <span>install it.</span></h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>Is it really free?</summary><p>Yes. It's open source under OSL-3.0, on <a href="https://github.com/gauravharsh15/magento-2-logs-monitor" rel="noopener" target="_blank">GitHub</a> and <a href="https://packagist.org/packages/gauravharsh/module-log-monitor" rel="noopener" target="_blank">Packagist</a>. There's no licence key, no account and no paid edition, and it never calls any outside service: the only thing it sends is the alert e-mail, through your store's own mail setup.</p></details>
+        <details><summary>Will it slow down my store?</summary><p>It runs from cron, never on a page load, in its own cron group and process. Each run reads only new lines, at most 16 MB per file and 64 MB in total, and stops after 60 seconds. Turning it off is one command: <code>bin/magento config:set logmonitor/general/enabled 0</code>, then clean the config cache.</p></details>
+        <details><summary>Does it work with several web servers?</summary><p>It scans var/log on the server that runs cron. Errors written to other servers' local var/log aren't seen, so on a multi-node setup, write logs to shared storage or a central log service. Subfolders of var/log aren't scanned.</p></details>
+        <details><summary>Which log files does it read?</summary><p>Every file in var/log that ends in .log, except the ones you list to ignore (debug.log is ignored by default, because it repeats system.log and exception.log). Compressed or renamed rotated copies such as exception.log.1 or .gz files are never opened.</p></details>
+        <details><summary>Where do I get help?</summary><p>Open an issue on <a href="https://github.com/gauravharsh15/magento-2-logs-monitor/issues" rel="noopener" target="_blank">GitHub</a>, or <a data-contact data-subject="Question about LogMonitor" href="#">e-mail me</a>. The full README covers every setting.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CROSS-SELL ======================= -->
+  <section class="tight">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <span class="blob blob-2" aria-hidden="true"></span>
+        <h2>Errors in the logs. <span>Answers in the database.</span></h2>
+        <p>From the same developer: AI Reports lets your team ask the store's data questions in plain English, like why a product isn't showing or what sold best last month.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/ai-reports/">See AI Reports <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/ai-reports/#watch">Watch the 2½-minute tour</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gaurav Extensions</span>
+    <nav>
+      <a href="/ai-reports/">AI Reports</a>
+      <a href="/log-monitor/">LogMonitor</a>
+      <a href="/guides/">Guides</a>
+      <a href="/docs.html">Docs</a>
+      <a href="/releases/">Releases</a>
+      <a href="/user-guide/">User guide</a>
+      <a href="https://polar.sh/gaurav-extensions/portal" rel="noopener">Customer portal</a>
+      <a href="/licence.html">Licence</a>
+      <a href="/privacy.html">Privacy</a>
+      <a data-contact href="#">Contact</a>
+    </nav>
+    <div class="tm">Magento and Adobe Commerce are trademarks of Adobe Inc. Gaurav Extensions is not affiliated with or endorsed by Adobe.</div>
+  </div>
+</footer>
+<script src="/site.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b4a12f6e374f441fac19fbee0a9a2779"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

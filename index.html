@@ -3,509 +3,150 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Magento AI Reporting Tool | AI Reports for Magento 2</title>
-  <meta name="description" content="AI reporting tool for Magento 2 and Adobe Commerce. Ask any question about your store data from the admin and get a checked answer or a CSV table.">
+  <title>Gaurav Extensions | Magento 2 extensions: AI Reports and LogMonitor</title>
+  <meta name="description" content="Magento 2 and Adobe Commerce extensions by a working Magento developer: AI Reports, to ask your store data questions in plain English, and LogMonitor, one deduplicated list of var/log errors. Full source code.">
+  <link rel="canonical" href="https://gauravextensions.com/">
+  <script>(function () {
+    var moved = { tour: "tour", how: "how", why: "why", security: "security", pricing: "pricing", faq: "faq",
+      questions: "questions", "try": "free", results: "", free: "free" };
+    var h = location.hash.slice(1);
+    if (Object.prototype.hasOwnProperty.call(moved, h)) location.replace("/ai-reports/" + (moved[h] ? "#" + moved[h] : ""));
+  })();</script>
   <script>document.documentElement.classList.add("js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600&amp;display=swap"></noscript>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/style.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Magento AI Reporting Tool | AI Reports for Magento 2">
-  <meta property="og:description" content="AI reporting tool for Magento 2 and Adobe Commerce. Ask any question about your store data from the admin and get a checked answer or a CSV table.">
+  <meta property="og:title" content="Gaurav Extensions | Magento 2 extensions: AI Reports and LogMonitor">
+  <meta property="og:description" content="Magento 2 and Adobe Commerce extensions by a working Magento developer: AI Reports, to ask your store data questions in plain English, and LogMonitor, one deduplicated list of var/log errors. Full source code.">
   <meta property="og:url" content="https://gauravextensions.com/">
   <meta property="og:image" content="https://gauravextensions.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "name": "Gaurav Extensions", "url": "https://gauravextensions.com/", "logo": "https://gauravextensions.com/apple-touch-icon.png", "@type": "Organization", "founder": {"@type": "Person", "name": "Gaurav Harsh", "url": "https://www.linkedin.com/in/gaurav-harsh-2285b7118/"}, "email": "gaurav@gauravextensions.com", "sameAs": ["https://github.com/gauravharsh15", "https://www.linkedin.com/in/gaurav-harsh-2285b7118/"]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "AI Reports for Magento: 2½-minute tour", "description": "A tour of AI Reports on a demo Magento store with 22,000 orders: plain-English questions answered from store data, the SQL behind each answer, table mode with CSV export, saved reports, store knowledge, the query log and the AI usage cap.", "thumbnailUrl": "https://gauravextensions.com/images/aireports-demo-poster.jpg", "uploadDate": "2026-12-08", "duration": "PT2M37S", "contentUrl": "https://gauravextensions.com/images/aireports-demo.mp4", "embedUrl": "https://gauravextensions.com/#watch"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AI Reports", "alternateName": "AI Reports for Magento 2", "description": "AI reporting tool for Magento 2 and Adobe Commerce: ask your store database questions in plain English, from the admin. Read-only and audited.", "applicationCategory": "BusinessApplication", "operatingSystem": "Magento Open Source 2.4, Adobe Commerce 2.4", "softwareVersion": "3.0.3", "url": "https://gauravextensions.com/", "image": "https://gauravextensions.com/og-image.png", "author": {"@type": "Person", "name": "Gaurav Harsh", "url": "https://www.linkedin.com/in/gaurav-harsh-2285b7118/"}, "publisher": {"@type": "Organization", "name": "Gaurav Extensions", "url": "https://gauravextensions.com/", "logo": "https://gauravextensions.com/apple-touch-icon.png"}, "offers": [{"@type": "Offer", "name": "Open Source, one store, per year", "price": "399", "priceCurrency": "USD", "url": "https://gauravextensions.com/#pricing"}, {"@type": "Offer", "name": "Adobe Commerce, one store, per year", "price": "899", "priceCurrency": "USD", "url": "https://gauravextensions.com/#pricing"}, {"@type": "Offer", "name": "Agency, up to 10 stores, per year", "price": "2499", "priceCurrency": "USD", "url": "https://gauravextensions.com/#pricing"}]}</script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-size='14' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EAI%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-<div class="promo" data-offer hidden><div class="wrap"><span class="promo-tag">Launch offer</span> <b>50% off your first year</b> on every plan, until 31 December. <a href="#pricing">See prices <span aria-hidden="true">→</span></a></div></div>
+<div class="promo" data-offer hidden><div class="wrap"><span class="promo-tag">Launch offer</span> <b>50% off the first year of AI Reports Pro</b>, until 31 December. <a href="/ai-reports/#pricing">See prices <span aria-hidden="true">→</span></a></div></div>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="./"><img class="brand-logo" src="/logo-mark.svg" alt="" width="28" height="28">AI Reports</a>
+    <a class="brand" href="/"><img class="brand-logo" src="/logo-mark.svg" alt="" width="28" height="28">Gaurav Extensions</a>
     <nav class="nav">
-      <a href="#tour">Product</a>
-      <a href="#how">How it works</a>
-      <a href="#security">Security</a>
-      <a href="#pricing">Pricing</a>
-      <a href="guides/">Guides</a>
-      <a href="docs.html">Docs</a>
-      <a class="btn btn-primary nav-cta" href="#watch" data-play-tour>Watch the tour</a>
+      <a href="/ai-reports/">AI Reports</a>
+      <a href="/log-monitor/">LogMonitor</a>
+      <a href="/guides/">Guides</a>
+      <a href="/docs.html">Docs</a>
+      <a class="btn btn-primary nav-cta" href="/ai-reports/#watch">Watch the tour</a>
     </nav>
   </div>
 </header>
 
 <main>
   <!-- ======================= HERO ======================= -->
-  <section class="hero">
+  <section class="hero hero-home">
     <span class="blob blob-1" aria-hidden="true"></span>
     <span class="blob blob-2" aria-hidden="true"></span>
     <span class="blob blob-3" aria-hidden="true"></span>
     <div class="wrap">
-      <span class="pill-note rise" style="--d:.05s"><b>3.0.3</b>AI reporting tool for Magento 2.4 and Adobe Commerce</span>
-      <h1 class="rise" style="--d:.12s">AI reporting for Magento.<br> <span>Any question, any table.</span></h1>
-      <p class="lead rise" style="--d:.22s">Ask about anything in your store's data, not a fixed list of reports: orders, products, customers, and the tables your other extensions add. You get a checked answer with its evidence, or a downloadable table, in under a minute.</p>
+      <span class="pill-note rise" style="--d:.05s"><b>Magento 2</b>Extensions for Magento Open Source and Adobe Commerce</span>
+      <h1 class="rise" style="--d:.12s">Magento extensions, <span>built by a Magento developer.</span></h1>
+      <p class="lead rise" style="--d:.22s">I kept seeing two problems on the stores I work on: answers stuck in the database, and errors buried in log files. These modules deal with both. You get the full source code, and support from the person who wrote it.</p>
       <div class="cta-row rise" style="--d:.3s">
-        <a class="btn btn-primary" href="#watch" data-play-tour>Watch the 2½-minute tour <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" data-contact data-subject="Trial key for AI Reports" data-body="Hi Gaurav,%0A%0AI'd like a 14-day trial key for AI Reports 3.%0A%0AStore domain:%0AMagento Open Source or Adobe Commerce:%0A%0AThanks" href="#">Get a 14-day trial key</a>
+        <a class="btn btn-primary" href="#watch" data-play-tour>Watch the AI Reports tour <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#modules">See the modules</a>
       </div>
-      <ul class="trust rise" style="--d:.38s">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Read-only by design</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your own AI key, from about $0.05 a question</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Every query logged</li>
-      </ul>
 
       <figure class="shot hero-shot hero-video reveal" id="watch">
         <div class="vid">
-          <video id="tour-video" controls playsinline preload="metadata" poster="images/aireports-demo-poster.jpg" aria-label="Two-and-a-half-minute tour of AI Reports on a demo Magento store">
-            <source src="images/aireports-demo.mp4" type="video/mp4">
+          <video id="tour-video" controls playsinline preload="metadata" poster="/images/aireports-demo-poster.jpg" aria-label="Two-and-a-half-minute tour of AI Reports on a demo Magento store">
+            <source src="/images/aireports-demo.mp4" type="video/mp4">
           </video>
           <button class="vid-play" type="button" data-play-tour aria-label="Play the 2½-minute tour"><span class="vid-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="vid-label">Watch the 2½-minute tour</span></button>
         </div>
         <figcaption>Recorded on a demo store with 22,000 orders. Every answer shown is a real AI answer; the waits are shortened.</figcaption>
       </figure>
 
-      <div class="works reveal">
-        <span>Works with</span>
-        <b>Magento Open Source 2.4</b><span class="dot"></span>
-        <b>Adobe Commerce 2.4</b><span class="dot"></span>
-        <b>Anthropic Claude</b><span class="dot"></span>
-        <b>OpenAI</b><span class="dot"></span>
-        <b>Google Gemini</b>
-      </div>
     </div>
   </section>
 
-  <!-- ======================= SEE IT WORK ======================= -->
-  <section id="try" class="tight">
+  <!-- ======================= MODULES ======================= -->
+  <section id="modules" class="tight">
     <div class="wrap">
-      <div class="cta-band reveal">
-        <span class="blob blob-2" aria-hidden="true"></span>
-        <h2>Try it on <span>your own store.</span></h2>
-        <p>Install it with Composer, add your AI key, and ask your own questions on your own data. The trial key is free for 14 days, and every plan has a 14-day money-back guarantee.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" data-contact data-subject="Trial key for AI Reports" data-body="Hi Gaurav,%0A%0AI'd like a 14-day trial key for AI Reports 3.%0A%0AStore domain:%0AMagento Open Source or Adobe Commerce:%0A%0AThanks" href="#">Get a 14-day trial key <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#pricing">See pricing</a>
-        </div>
-        <p class="cta-mail">Or e-mail <a href="mailto:gaurav@gauravextensions.com?subject=Trial%20key%20for%20AI%20Reports">gaurav@gauravextensions.com</a> with your store's domain.</p>
+      <div class="center reveal">
+        <span class="label"><b>01</b> / Modules</span>
+        <h2>Three modules. <span>Two are free.</span></h2>
+        <p class="section-lead">All install with Composer. The free ones need no key and no account.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- ======================= PRODUCT TOUR ======================= -->
-  <section id="tour" class="tight">
-    <div class="wrap">
-      <div class="reveal">
-        <span class="label"><b>01</b> / The product</span>
-        <h2>Questions in. <span>Checked answers out.</span></h2>
-        <p class="section-lead">One box in the admin for anyone you trust with the data: merchandisers, customer service, finance and developers. Pick a written answer or a table, and a quality level per question.</p>
-      </div>
-
-      <div class="feature">
-        <div class="feature-text reveal">
-          <span class="kicker">Answer mode</span>
-          <h3>Every answer shows its work.</h3>
-          <p>Open Details under any answer to see exactly what happened. Nothing is hidden, so your team can trust the result or spot a wrong assumption.</p>
-          <ul class="ticks">
-            <li><b>How it read your question</b>, in plain words</li>
-            <li><b>What it looked up first</b>: the real store view, SKU or category</li>
-            <li><b>The exact SQL</b> it ran, read-only</li>
-            <li><b>Thorough</b> double-checks tricky answers before you see them</li>
-          </ul>
-        </div>
-        <figure class="shot reveal" style="--d:.1s">
-          <div class="mk" role="img" aria-label="Illustration: an answer with its details open, showing how the question was read, what was looked up first, and the read-only SQL query that ran.">
-            <div class="mk-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mk-url">shop.example.com/admin/aireports/query</span></div>
-            <div class="mk-page" aria-hidden="true">
-              <div class="m-card">
-                <div class="m-card-title">SKU 24-MB01 in the Outdoor store view <span class="m-badge">Double-checked</span></div>
-                <div class="m-answer"><p><b>It's disabled in the Outdoor store view only.</b> Everything else checks out.</p></div>
-              </div>
-              <div class="m-card m-details">
-                <div class="m-dsec"><b>How it read your question</b><ul><li>Product with SKU 24-MB01, in store view "Outdoor"</li><li>"Not showing" = disabled, not in the website, out of stock or not visible</li></ul></div>
-                <div class="m-dsec"><b>What it checked first</b><ul><li>Store view "Outdoor" → store 3</li><li>SKU 24-MB01 → product 1</li></ul></div>
-                <div class="m-dsec"><b>The queries it ran</b>
-<div class="m-pre"><span class="k">SELECT</span> s.store_id, s.value <span class="k">AS</span> status
-<span class="k">FROM</span> catalog_product_entity e
-<span class="k">JOIN</span> catalog_product_entity_int s <span class="k">ON</span> s.entity_id = e.entity_id
-<span class="k">JOIN</span> eav_attribute a <span class="k">ON</span> a.attribute_id = s.attribute_id
-<span class="k">WHERE</span> e.sku = <span class="s">'24-MB01'</span> <span class="k">AND</span> a.attribute_code = <span class="s">'status'</span></div>
-                  <div class="m-meta" style="margin-top:6px">Query 1 of 2 · 2 rows</div>
-                </div>
-              </div>
-            </div>
+      <div class="products">
+        <article class="product featured reveal">
+          <span class="product-tag paid">Pro · 14-day trial</span>
+          <h3>AI Reports Pro</h3>
+          <p>Ask your store's data anything in plain English, from the admin. It learns your store, checks real values before it answers, and shows the SQL behind every result.</p>
+          <div class="product-price" data-no-offer>From $399 / year<small>Free 14-day trial key</small></div>
+          <div class="product-price" data-offer hidden>From $399 / year<small>Half price for the first year until 31 December</small></div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/ai-reports/">See AI Reports <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="/ai-reports/#pricing">Pricing</a>
           </div>
-          <figcaption>Illustration with sample data</figcaption>
-        </figure>
-      </div>
-
-      <div class="feature flip">
-        <div class="feature-text reveal">
-          <span class="kicker">Table + CSV</span>
-          <h3>A table when you need the rows.</h3>
-          <p>Choose Table + CSV and it runs one query and gives you the rows, ready to download. No rows are ever sent to the AI in this mode.</p>
-          <ul class="ticks">
-            <li><b>Download CSV</b> for spreadsheets and reports</li>
-            <li><b>Save as report</b> and re-run it on today's data later</li>
-            <li><b>Saved reports cost nothing</b>: no AI call when you re-run</li>
-          </ul>
-        </div>
-        <figure class="shot reveal" style="--d:.1s">
-          <div class="mk" role="img" aria-label="Illustration: a results table of orders and revenue by country with Save as report and Download CSV buttons, and a list of saved reports that re-run with no AI cost.">
-            <div class="mk-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mk-url">shop.example.com/admin/aireports/query</span></div>
-            <div class="mk-page" aria-hidden="true">
-              <div class="m-card">
-                <div class="m-card-title"><span>Results <small>· 5 rows</small></span><span class="m-actions"><span class="m-btn m-btn-sm m-btn-ghost">Save as report</span><span class="m-btn m-btn-sm">Download CSV</span></span></div>
-                <div class="m-table-wrap"><table class="m-table">
-                  <thead><tr><th>Country</th><th class="n">Orders</th><th class="n">Revenue</th><th class="n">Avg. order</th></tr></thead>
-                  <tbody>
-                    <tr><td>United States</td><td class="n">1,284</td><td class="n">$162,410</td><td class="n">$126.49</td></tr>
-                    <tr><td>Canada</td><td class="n">412</td><td class="n">$49,870</td><td class="n">$121.04</td></tr>
-                    <tr><td>United Kingdom</td><td class="n">236</td><td class="n">$28,115</td><td class="n">$119.13</td></tr>
-                    <tr><td>Germany</td><td class="n">171</td><td class="n">$21,960</td><td class="n">$128.42</td></tr>
-                  </tbody>
-                </table></div>
-              </div>
-              <div class="m-card">
-                <div class="m-card-title">Saved reports <small>re-run on today's data - no AI cost</small></div>
-                <div class="m-report"><div class="grow"><b>Orders and revenue by country</b><span class="m-meta">by priya · run 14 times</span></div><span class="m-btn m-btn-sm">Run</span></div>
-                <div class="m-report"><div class="grow"><b>Enabled products with no image</b><span class="m-meta">by sam · run 6 times</span></div><span class="m-btn m-btn-sm">Run</span></div>
-                <div class="m-report"><div class="grow"><b>Orders pending payment for over 2 days</b><span class="m-meta">by alex · run 22 times</span></div><span class="m-btn m-btn-sm">Run</span></div>
-              </div>
-            </div>
+        </article>
+        <article class="product reveal" style="--d:.08s">
+          <span class="product-tag">Free · open source</span>
+          <h3>AI Reports Free</h3>
+          <p>The open-source edition. Type a question in the admin and get a table and a CSV, through a read-only database connection with every query logged.</p>
+          <div class="cmd"><code>composer require gauravharsh/module-ai-reports:^2.0</code><button type="button" data-copy aria-label="Copy the command">Copy</button></div>
+          <div class="cta-row">
+            <a class="btn btn-ghost" href="/ai-reports/#free">Free vs Pro</a>
+            <a class="btn btn-ghost" href="https://github.com/gauravharsh15/magento2-ai-reports" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="16" height="16"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg> GitHub</a>
           </div>
-          <figcaption>Illustration with sample data</figcaption>
-        </figure>
-      </div>
-
-      <div class="feature">
-        <div class="feature-text reveal">
-          <span class="kicker">AI Knowledge</span>
-          <h3>It learns how your store works.</h3>
-          <p>A snapshot of your installation is built automatically: every table, attribute, store view and the module that owns it. Then you add what the database can't tell.</p>
-          <ul class="ticks">
-            <li><b>Business rules</b> in plain words, like "revenue means invoiced orders"</li>
-            <li><b>👍 approves an answer</b> as an example for similar questions</li>
-            <li><b>Test a question</b> to see what the AI would be told, with no AI call</li>
-          </ul>
-        </div>
-        <figure class="shot reveal" style="--d:.1s">
-          <div class="mk" role="img" aria-label="Illustration: the AI Knowledge page with snapshot counts for tables and attributes, tabs for business rules, testing, learning and browsing, and three active business rules.">
-            <div class="mk-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mk-url">shop.example.com/admin/aireports/knowledge</span></div>
-            <div class="mk-page" aria-hidden="true">
-              <div class="m-head"><div class="m-title">AI Knowledge</div><div class="m-actions"><span class="m-pill ok">Up to date · built today 03:00</span><span class="m-btn m-btn-sm m-hide-sm">Rebuild</span></div></div>
-              <div class="m-stats"><div class="m-stat"><b>412</b><span>tables</span></div><div class="m-stat"><b>1,186</b><span>attributes</span></div><div class="m-stat"><b>37</b><span>tables with custom columns</span></div><div class="m-stat"><b>3</b><span>business rules</span></div></div>
-              <div class="m-tabs"><span class="m-tab on">Business rules <i>3</i></span><span class="m-tab">Test a question</span><span class="m-tab m-hide-sm">Learning</span><span class="m-tab m-hide-sm">Browse snapshot</span></div>
-              <div class="m-note"><div class="m-note-head"><b>Product visibility depends on customer group</b><span class="m-pill ok">Active</span></div><p>Trade customers only see products in the Trade category. Check the customer group before saying a product is missing.</p></div>
-              <div class="m-note"><div class="m-note-head"><b>Outdoor and Kids are brands, not countries</b><span class="m-pill ok">Active</span></div><p>Each brand is a store view in the Main website. "Outdoor" means store view outdoor (3).</p></div>
-              <div class="m-note"><div class="m-note-head"><b>Revenue means invoiced orders</b><span class="m-pill ok">Active</span></div><p>Use base_grand_total of invoiced orders. Leave out cancelled and closed orders.</p></div>
-            </div>
+        </article>
+        <article class="product reveal" style="--d:.16s">
+          <span class="product-tag">Free · open source</span>
+          <h3>LogMonitor</h3>
+          <p>Reads var/log every 5 minutes and turns repeated errors into one list in the admin, each with a count. New errors are e-mailed to your developers once.</p>
+          <div class="cmd"><code>composer require gauravharsh/module-log-monitor</code><button type="button" data-copy aria-label="Copy the command">Copy</button></div>
+          <div class="cta-row">
+            <a class="btn btn-ghost" href="/log-monitor/">See LogMonitor</a>
+            <a class="btn btn-ghost" href="https://github.com/gauravharsh15/magento-2-logs-monitor" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="16" height="16"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg> GitHub</a>
           </div>
-          <figcaption>Illustration with sample data</figcaption>
-        </figure>
-      </div>
-
-      <div class="feature flip">
-        <div class="feature-text reveal">
-          <span class="kicker">Usage and budget</span>
-          <h3>Costs you can see, and cap.</h3>
-          <p>You pay your AI provider directly, so the module shows what every question costs and who's asking. Set a monthly budget and a daily limit per person if you want a hard stop.</p>
-          <ul class="ticks">
-            <li><b>Quick, Standard or Thorough</b> per question</li>
-            <li><b>Today, this month and all-time</b> spend, per person</li>
-            <li><b>Prompt caching</b> and re-used answers keep it low</li>
-          </ul>
-        </div>
-        <figure class="shot reveal" style="--d:.1s">
-          <div class="mk" role="img" aria-label="Illustration: the usage panel with a monthly budget bar at 18 dollars 40 of 50, spend for today, this month and all time, and the top users this month.">
-            <div class="mk-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mk-url">shop.example.com/admin/aireports/query</span></div>
-            <div class="mk-page" aria-hidden="true">
-              <div class="m-card">
-                <div class="m-card-title">Usage <small>Claude Sonnet 5.5</small></div>
-                <div class="m-budget"><div class="m-budget-row"><b>$18.40</b> of $50 used in November · <span class="m-left">$31.60 left</span></div><div class="m-bar"><i style="--w:37%"></i></div></div>
-                <div class="m-stats three">
-                  <div class="m-stat"><span>Today</span><b>$0.96</b><span>11 questions · 214k tokens</span></div>
-                  <div class="m-stat"><span>This month</span><b>$18.40</b><span>204 questions · 3.9M tokens</span></div>
-                  <div class="m-stat"><span>All time</span><b>$41.75</b><span>468 questions · 9.2M tokens</span></div>
-                </div>
-                <div class="m-card-title" style="margin-top:4px">Top users this month</div>
-                <div class="m-table-wrap"><table class="m-table">
-                  <thead><tr><th>User</th><th class="n">Questions</th><th class="n">Tokens</th><th class="n">Cost</th></tr></thead>
-                  <tbody>
-                    <tr><td>priya</td><td class="n">86</td><td class="n">1.6M</td><td class="n">$7.12</td></tr>
-                    <tr><td>sam</td><td class="n">61</td><td class="n">1.1M</td><td class="n">$5.40</td></tr>
-                    <tr><td>alex</td><td class="n">42</td><td class="n">0.9M</td><td class="n">$4.31</td></tr>
-                  </tbody>
-                </table></div>
-              </div>
-            </div>
-          </div>
-          <figcaption>Illustration with sample data</figcaption>
-        </figure>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ======================= WHAT TEAMS ASK ======================= -->
-  <section id="questions" class="tight">
-    <div class="wrap center reveal">
-      <span class="label"><b>02</b> / What teams ask</span>
-      <h2>If it's in the database, <span>just ask.</span></h2>
-      <p class="section-lead">Product visibility, stock, orders, customers and store setup. A few of the questions it answers every day:</p>
-    </div>
-    <div class="marquee reveal">
-      <div class="marquee-track">
-        <span class="q-chip"><i>Catalog</i>Why is SKU 24-MB01 not showing in the Outdoor store view?</span>
-        <span class="q-chip"><i class="t2">Orders</i>Orders and revenue by country last month</span>
-        <span class="q-chip"><i class="t3">Customers</i>Customers who ordered 3+ times but not since June</span>
-        <span class="q-chip"><i>Catalog</i>Which enabled products have no image?</span>
-        <span class="q-chip"><i class="t4">Setup</i>Which attributes are set per store view?</span>
-        <span class="q-chip"><i class="t2">Orders</i>Orders still pending payment after 2 days</span>
-        <span class="q-chip"><i>Catalog</i>Products in Sale with no special price</span>
-        <span aria-hidden="true" class="q-chip"><i>Catalog</i>Why is SKU 24-MB01 not showing in the Outdoor store view?</span>
-        <span aria-hidden="true" class="q-chip"><i class="t2">Orders</i>Orders and revenue by country last month</span>
-        <span aria-hidden="true" class="q-chip"><i class="t3">Customers</i>Customers who ordered 3+ times but not since June</span>
-        <span aria-hidden="true" class="q-chip"><i>Catalog</i>Which enabled products have no image?</span>
-        <span aria-hidden="true" class="q-chip"><i class="t4">Setup</i>Which attributes are set per store view?</span>
-        <span aria-hidden="true" class="q-chip"><i class="t2">Orders</i>Orders still pending payment after 2 days</span>
-        <span aria-hidden="true" class="q-chip"><i>Catalog</i>Products in Sale with no special price</span>
-      </div>
-    </div>
-    <div class="marquee rev reveal">
-      <div class="marquee-track">
-        <span class="q-chip"><i class="t2">Orders</i>Top 20 coupon codes this quarter</span>
-        <span class="q-chip"><i>Catalog</i>Out-of-stock products that are still visible</span>
-        <span class="q-chip"><i class="t3">Customers</i>New customers per website this year</span>
-        <span class="q-chip"><i class="t4">Setup</i>Which modules add columns to sales_order?</span>
-        <span class="q-chip"><i class="t2">Orders</i>Average order value per store view in October</span>
-        <span class="q-chip"><i>Catalog</i>Configurable products with a disabled child</span>
-        <span class="q-chip"><i class="t4">Setup</i>Which cron jobs failed today?</span>
-        <span aria-hidden="true" class="q-chip"><i class="t2">Orders</i>Top 20 coupon codes this quarter</span>
-        <span aria-hidden="true" class="q-chip"><i>Catalog</i>Out-of-stock products that are still visible</span>
-        <span aria-hidden="true" class="q-chip"><i class="t3">Customers</i>New customers per website this year</span>
-        <span aria-hidden="true" class="q-chip"><i class="t4">Setup</i>Which modules add columns to sales_order?</span>
-        <span aria-hidden="true" class="q-chip"><i class="t2">Orders</i>Average order value per store view in October</span>
-        <span aria-hidden="true" class="q-chip"><i>Catalog</i>Configurable products with a disabled child</span>
-        <span aria-hidden="true" class="q-chip"><i class="t4">Setup</i>Which cron jobs failed today?</span>
-      </div>
-    </div>
-    <div class="wrap center">
-      <p class="more-links">Prefer to do it by hand? Free, tested guides for the questions teams ask most:</p>
-      <ul class="guide-links">
-        <li><a href="magento-troubleshooting/magento-reports-not-updating/">Magento reports empty or out of date</a></li>
-        <li><a href="magento-troubleshooting/order-grid-not-updating/">Order grid not updating</a></li>
-        <li><a href="magento-troubleshooting/search-not-working/">Magento 2 search not working</a></li>
-        <li><a href="magento-troubleshooting/indexer-stuck-processing/">Indexer stuck on “processing”</a></li>
-        <li><a href="magento-troubleshooting/salable-quantity-zero/">Salable quantity is 0</a></li>
-        <li><a href="magento-sql/coupon-code-usage/">How many times each coupon code was used</a></li>
-        <li><a href="magento-sql/orders-by-payment-method/">Orders per payment method</a></li>
-        <li><a href="magento-sql/products-with-tier-prices/">Every product with tier prices</a></li>
-        <li><a href="guides/magento-products-without-images/">Products without images</a></li>
-        <li><a href="magento-database/sales-order/">The sales_order table explained</a></li>
-        <li><a href="magento-database/sales-order-grid/">The sales_order_grid table explained</a></li>
-        <li><a href="magento-database/core-config-data/">The core_config_data table explained</a></li>
-      </ul>
-      <p class="more-links small">All of them: <a href="guides/">Magento guides</a> · <a href="magento-troubleshooting/">Troubleshooting</a> · <a href="magento-sql/">SQL queries</a> · <a href="magento-database/">Database reference</a></p>
-    </div>
-  </section>
-
-  <!-- ======================= HOW IT WORKS ======================= -->
-  <section id="how">
-    <div class="wrap">
-      <div class="reveal">
-        <span class="label"><b>03</b> / How it works</span>
-        <h2>Running in about <span>15 minutes.</span></h2>
-        <p class="section-lead">No new servers and no data leaving your control, except the questions you send to your own AI provider.</p>
-      </div>
-      <div class="steps">
-        <div class="step reveal"><span class="step-n">01</span><h3>Install</h3><p>One Composer command with your licence key, plus a read-only MySQL user your database admin creates. The docs walk you through it.</p></div>
-        <div class="step reveal" style="--d:.1s"><span class="step-n">02</span><h3>It learns your store</h3><p>A snapshot of your tables, attributes, store views and modules builds itself in seconds to a few minutes, then refreshes every week.</p></div>
-        <div class="step reveal" style="--d:.2s"><span class="step-n">03</span><h3>Ask</h3><p>Anyone you give access to opens Reports › AI SQL Reports and asks. Answers usually take 5 to 40 seconds.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================= WHY IT WORKS ======================= -->
-  <section id="why" class="tight">
-    <div class="wrap">
-      <div class="reveal">
-        <span class="label"><b>04</b> / Built for real stores</span>
-        <h2>It knows your store, <span>not just Magento.</span></h2>
-        <p class="section-lead">Generic AI-to-SQL tools break on real installations: custom attributes, third-party tables, columns added to core tables, brands as store views, rules that live in code. AI Reports is built for exactly that.</p>
-      </div>
-      <div class="grid grid-3">
-        <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><h3>Store snapshot</h3><p>Websites, store views, every attribute with its options, every table and column, and which module owns it. Rebuilt weekly and after changes.</p></div>
-        <div class="card reveal" style="--d:.06s"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/></svg></div><h3>Your business rules</h3><p>Write down what the database can't tell, like "visibility depends on customer group". The AI treats your rules as authoritative.</p></div>
-        <div class="card reveal" style="--d:.12s"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>Checks before it guesses</h3><p>Before writing a query, it looks up the real store view, SKU, category or column values, so filters match what exists.</p></div>
-        <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg></div><h3>Two modes</h3><p><b>Answer</b> explains what it found, with evidence. <b>Table + CSV</b> runs one query and gives you the rows to download.</p></div>
-        <div class="card reveal" style="--d:.06s"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></div><h3>Learns with approval</h3><p>A 👍 turns an answer into an example. The same question asked again re-runs the approved query: no AI call at all in Table mode, and a cheaper one in Answer mode.</p></div>
-        <div class="card reveal" style="--d:.12s"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.4-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></svg></div><h3>Costs under control</h3><p>Quick, Standard or Thorough per question. Prompt caching, a monthly budget, a daily limit per person, and saved reports that cost nothing to re-run.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================= RESULTS ======================= -->
-  <section id="results" class="tight">
-    <div class="wrap">
-      <div class="reveal">
-        <span class="label"><b>05</b> / Measured</span>
-        <h2>Tested on a real, <span>complicated store.</span></h2>
-        <p class="section-lead">A large, heavily customised Adobe Commerce 2.4.8 installation. Nine real questions with known answers, covering product visibility, stock, orders and store setup.</p>
-      </div>
-      <div class="stats reveal">
-        <div class="stat"><b data-count="9" data-suffix=" of 9">9 of 9</b><span>answered correctly</span></div>
-        <div class="stat"><b data-count="0.11" data-prefix="$" data-decimals="2">$0.11</b><span>average cost per question</span></div>
-        <div class="stat"><b>6–39 s</b><span>time per answer</span></div>
-        <div class="stat"><b>0</b><span>writes to the database</span></div>
-      </div>
-      <p class="fine">Standard preset, Claude Opus 5.5, November 2026. With Claude Sonnet 5.5 as the Standard model it also answered 9 of 9, at about $0.05 a question. Your results depend on your store and your questions. The module includes the same test runner, so you can measure on your own data.</p>
-    </div>
-  </section>
-
-  <!-- ======================= SECURITY ======================= -->
-  <section id="security">
-    <div class="wrap split">
-      <div class="reveal">
-        <span class="label"><b>06</b> / Safe by design</span>
-        <h2>Read-only, <span>at every layer.</span></h2>
-        <p class="section-lead">It runs AI-written SQL against production, so safety never rests on a single check.</p>
-        <p class="fine">Anyone with access reads every non-blocked table across all websites, so grant it only to roles that may see that data.</p>
-        <p class="fine"><a href="security-overview.pdf">Security overview for your IT team (PDF, 1 page) →</a></p>
-      </div>
-      <ul class="checks reveal" style="--d:.1s">
-        <li><b>A separate read-only MySQL user</b>, set only in env.php, plus a forced read-only session.</li>
-        <li><b>One SELECT per query.</b> Comments, multiple statements, variables, system schemas and file functions are rejected.</li>
-        <li><b>Credential tables are never readable</b>, such as admin users, tokens, API keys, payment tokens and config, and so is raw payment data. The AI is never told they exist.</li>
-        <li><b>Row limits and a statement timeout</b> on every query.</li>
-        <li><b>Personal and payment data is masked</b> in anything sent back to the AI. Table + CSV mode sends no rows at all.</li>
-        <li><b>Full audit log</b> of every question, query, user, token count and cost.</li>
-        <li><b>Full source code, not encrypted.</b> Your developers and IT team can read every line before it goes live.</li>
-        <li><b>Your AI key, your data.</b> Questions go straight from your server to your AI provider. We never see them.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ======================= WHO'S BEHIND IT ======================= -->
+  <!-- ======================= TRUST + ABOUT ======================= -->
   <section id="about" class="tight">
     <div class="wrap">
-      <div class="founder reveal">
-        <img class="founder-photo" src="images/gaurav.jpg" width="180" height="180" alt="Gaurav Harsh" loading="lazy">
-        <div class="founder-text">
-          <span class="label"><b>07</b> / About</span>
-          <h2>Built and supported <span>by Gaurav Harsh.</span></h2>
-          <p>I'm a Magento and Adobe Commerce developer at an agency, working on large stores with many third-party modules. AI Reports grew out of requests I saw on every project: merchants needed answers that were already in the database, such as why a product isn't showing, which products have no image, or what sold best last month, and had to wait for a developer to get them.</p>
-          <p>It began as a free open-source module, and version 2 is still free on GitHub. Questions and support requests come straight to me.</p>
-          <div class="founder-links">
-            <a class="btn btn-ghost" href="https://www.linkedin.com/in/gaurav-harsh-2285b7118/" rel="noopener" target="_blank">LinkedIn</a>
-            <a class="btn btn-ghost" href="https://github.com/gauravharsh15" rel="noopener" target="_blank">GitHub</a>
-            <a class="btn btn-ghost" data-contact data-subject="Question about AI Reports" href="#">Email me</a>
-          </div>
-        </div>
+      <div class="reveal">
+        <span class="label"><b>02</b> / How they're built</span>
+        <h2>Code you can read. <span>Support from the source.</span></h2>
+      </div>
+      <div class="facts reveal" style="margin-top:28px">
+        <div class="fact"><h3>Full source, not encrypted</h3><p>Your developers can read every line before anything goes live. The free modules are open source on GitHub and Packagist.</p></div>
+        <div class="fact"><h3>Built on real stores</h3><p>Written and tested on a large, heavily customised Adobe Commerce store with many third-party modules, not only on demo data.</p></div>
+        <div class="fact"><h3>Careful on production</h3><p>AI Reports is read-only at every layer. LogMonitor reads only new log lines, within fixed memory and time limits.</p></div>
+      </div>
+      <div class="about-mini reveal">
+        <img src="/images/gaurav.jpg" width="84" height="84" alt="Gaurav Harsh" loading="lazy">
+        <p>I'm <b>Gaurav Harsh</b>, a Magento and Adobe Commerce developer at an agency. I build and support these modules myself, so every question comes straight to me. <a href="https://www.linkedin.com/in/gaurav-harsh-2285b7118/" rel="noopener" target="_blank">LinkedIn</a> · <a href="https://github.com/gauravharsh15" rel="noopener" target="_blank">GitHub</a> · <a data-contact data-subject="Question about Gaurav Extensions" href="#">E-mail</a></p>
       </div>
     </div>
   </section>
 
-  <!-- ======================= PRICING ======================= -->
-  <section id="pricing">
-    <div class="wrap">
-      <div class="center reveal">
-        <span class="label"><b>08</b> / Pricing</span>
-        <h2>Simple yearly pricing, <span>per store.</span></h2>
-        <p class="section-lead">Staging, test and local copies are included. If you stop renewing, you keep every version you received, forever.</p>
-        <p class="offer-note" data-offer hidden><b>Launch offer:</b> 50% off your first year on every plan, until 31 December 2026 (11:59 PM India time). Applied automatically at checkout.</p>
-      </div>
-      <div class="plans">
-        <div class="plan reveal">
-          <div class="plan-name">Open Source</div>
-          <div class="plan-for">Magento Open Source, one store</div>
-          <div class="price" data-no-offer>$399 <small>/ year</small></div>
-          <div class="price" data-offer hidden><s>$399</s> $199.50 <small>first year</small></div>
-          <div class="plan-then" data-offer hidden>then $399 / year</div>
-          <ul>
-            <li>One production installation</li>
-            <li>All features and updates</li>
-            <li>E-mail support</li>
-          </ul>
-          <a class="btn btn-ghost" rel="nofollow" data-checkout="opensource" href="#">Buy</a>
-        </div>
-        <div class="plan featured reveal" style="--d:.08s">
-          <div class="plan-name">Adobe Commerce</div>
-          <div class="plan-for">Adobe Commerce or Open Source, one store</div>
-          <div class="price" data-no-offer>$899 <small>/ year</small></div>
-          <div class="price" data-offer hidden><s>$899</s> $449.50 <small>first year</small></div>
-          <div class="plan-then" data-offer hidden>then $899 / year</div>
-          <ul>
-            <li>Content staging and B2B support</li>
-            <li>One production installation</li>
-            <li>All features and updates</li>
-            <li>Priority e-mail support</li>
-          </ul>
-          <a class="btn btn-primary" rel="nofollow" data-checkout="commerce" href="#">Buy</a>
-        </div>
-        <div class="plan reveal" style="--d:.16s">
-          <div class="plan-name">Agency</div>
-          <div class="plan-for">For agencies managing client stores</div>
-          <div class="price" data-no-offer>$2,499 <small>/ year</small></div>
-          <div class="price" data-offer hidden><s>$2,499</s> $1,249.50 <small>first year</small></div>
-          <div class="plan-then" data-offer hidden>then $2,499 / year</div>
-          <ul>
-            <li>Up to 10 production installations</li>
-            <li>Any edition</li>
-            <li>All features and updates</li>
-            <li>Priority e-mail support</li>
-          </ul>
-          <a class="btn btn-ghost" rel="nofollow" data-checkout="agency" href="#">Buy</a>
-        </div>
-      </div>
-      <div class="assure reveal">
-        <div class="assure-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg><div><b>14-day money-back guarantee</b><span>Not right for your store? E-mail us within 14 days for a full refund.</span></div></div>
-        <div class="assure-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11.5"/><path d="M16 3h5v5"/><path d="m21 3-9 9"/></svg><div><b>Try it first</b><span><a data-contact data-subject="Trial key for AI Reports" data-body="Hi Gaurav,%0A%0AI'd like a 14-day trial key for AI Reports 3.%0A%0AStore domain:%0AMagento Open Source or Adobe Commerce:%0A%0AThanks" href="#">Ask for a 14-day trial key</a> (gaurav@gauravextensions.com), or use the <a href="https://github.com/gauravharsh15/magento2-ai-reports" rel="noopener" target="_blank">free open-source version 2</a>.</span></div></div>
-      </div>
-      <p class="fine center">Prices in USD, before tax. Checkout is handled by Polar, which also handles VAT and sales tax. AI usage is billed by your AI provider, not by us.</p>
-      <p class="fine center">Want the details first? Read the <a href="user-guide/">user guide</a>.</p>
-    </div>
-  </section>
-
-  <!-- ======================= FAQ ======================= -->
-  <section id="faq" class="tight">
-    <div class="wrap">
-      <div class="center reveal">
-        <span class="label"><b>09</b> / Questions</span>
-        <h2>Good questions, <span>answered.</span></h2>
-      </div>
-      <div class="faq reveal">
-        <details><summary>Can I try it before buying?</summary><p>Yes. Watch the <a href="#watch">2½-minute tour</a>, then ask for a free 14-day trial key and install it on your store, or try the free open-source version 2 on GitHub. Every plan also comes with a 14-day money-back guarantee.</p></details>
-        <details><summary>Who installs it?</summary><p>Your developer, in about 15 minutes, with the step-by-step guide in the docs. They need SSH access, a read-only MySQL user and an API key from your AI provider. If you'd like help, a guided setup on a call with your developer costs $69.</p></details>
-        <details><summary>What if it doesn't work for our store?</summary><p>E-mail us within 14 days of buying and you get a full refund, no questions asked. We'd still like to hear what went wrong, because that's how the product gets better.</p></details>
-        <details><summary>Does my store data go to you?</summary><p>No. Questions, queries and results go from your server to the AI provider you choose, under your own account. The only call to us is a daily licence check that sends the licence key, your domain and the module and Magento versions.</p></details>
-        <details><summary>What does the AI usage cost?</summary><p>On our test store a question averaged $0.11 with Claude Opus 5.5, from $0.04 for simple counts to $0.37 for a full "why isn't this showing" diagnosis. With Claude Sonnet 5.5 as the Standard model, questions averaged about $0.05 and still got 9 of 9 right. Saved reports cost nothing to re-run; re-used approved answers cost nothing in Table mode and less in Answer mode.</p></details>
-        <details><summary>Which AI providers work?</summary><p>Anthropic (recommended), OpenAI, Google Gemini, or any OpenAI-compatible endpoint. You pick a model for each quality preset.</p></details>
-        <details><summary>Can it change or delete data?</summary><p>No. It connects as a separate MySQL user that only has SELECT, forces a read-only session, and rejects anything that isn't a single SELECT before it reaches the database.</p></details>
-        <details><summary>Can I use one licence on staging and production?</summary><p>Yes. One key works on every environment. Local, test and staging domains, including Adobe Commerce Cloud integration and staging environments, never count towards your limit; only production stores do.</p></details>
-        <details><summary>What happens if I don't renew?</summary><p>Everything keeps working. You keep every version released while your plan was active, and Composer can still install them. You stop getting new versions and support until you renew.</p></details>
-        <details><summary>What are the requirements?</summary><p>Magento Open Source or Adobe Commerce 2.4 on PHP 8.2, 8.3 or 8.4, MySQL or MariaDB, and an API key from an AI provider. Tested on Adobe Commerce 2.4.8 with MariaDB 10.6, on PHP 8.3 and 8.4.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================= CLOSING CTA ======================= -->
-  <section class="tight">
-    <div class="wrap">
-      <div class="cta-band reveal">
-        <span class="blob blob-2" aria-hidden="true"></span>
-        <h2>Give your team <span>the answers.</span></h2>
-        <p>Keep your data on your server, and stop writing tickets for simple questions. Install it and ask yours.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" data-contact data-subject="Trial key for AI Reports" data-body="Hi Gaurav,%0A%0AI'd like a 14-day trial key for AI Reports 3.%0A%0AStore domain:%0AMagento Open Source or Adobe Commerce:%0A%0AThanks" href="#">Get a 14-day trial key <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#pricing">See pricing</a>
-        </div>
-        <p class="cta-mail">Or e-mail <a href="mailto:gaurav@gauravextensions.com?subject=Trial%20key%20for%20AI%20Reports">gaurav@gauravextensions.com</a> with your store's domain.</p>
+  <!-- ======================= GUIDES ======================= -->
+  <section id="guides" class="tight">
+    <div class="wrap center reveal">
+      <span class="label"><b>03</b> / Free guides</span>
+      <h2>Magento answers, <span>tested.</span></h2>
+      <p class="section-lead">Step-by-step fixes and SQL for the questions store teams ask most, each tested on Open Source and Adobe Commerce.</p>
+      <div class="hubs">
+        <a href="/magento-troubleshooting/">Troubleshooting<span>24</span></a>
+        <a href="/magento-sql/">SQL queries<span>43</span></a>
+        <a href="/magento-database/">Database reference<span>20</span></a>
+        <a href="/guides/">Guides<span>9</span></a>
       </div>
     </div>
   </section>
@@ -515,18 +156,21 @@
   <div class="wrap">
     <span>© <span id="year">2026</span> Gaurav Extensions</span>
     <nav>
-      <a href="guides/">Guides</a>
-      <a href="docs.html">Docs</a>
-      <a href="releases/">Releases</a>
-      <a href="user-guide/">User guide</a>
-      <a href="licence.html">Licence</a>
-      <a href="privacy.html">Privacy</a>
+      <a href="/ai-reports/">AI Reports</a>
+      <a href="/log-monitor/">LogMonitor</a>
+      <a href="/guides/">Guides</a>
+      <a href="/docs.html">Docs</a>
+      <a href="/releases/">Releases</a>
+      <a href="/user-guide/">User guide</a>
+      <a href="https://polar.sh/gaurav-extensions/portal" rel="noopener">Customer portal</a>
+      <a href="/licence.html">Licence</a>
+      <a href="/privacy.html">Privacy</a>
       <a data-contact href="#">Contact</a>
     </nav>
-    <div class="tm">Magento and Adobe Commerce are trademarks of Adobe Inc. AI Reports is not affiliated with or endorsed by Adobe.</div>
+    <div class="tm">Magento and Adobe Commerce are trademarks of Adobe Inc. Gaurav Extensions is not affiliated with or endorsed by Adobe.</div>
   </div>
 </footer>
-<script src="site.js"></script>
+<script src="/site.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b4a12f6e374f441fac19fbee0a9a2779"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

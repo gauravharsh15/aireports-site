@@ -268,3 +268,86 @@ document.querySelectorAll("[data-copy]").forEach((b) => {
     setTimeout(() => (b.textContent = "Copy"), 1600);
   });
 });
+
+// Trial form (/trial/): the licensing server e-mails the key; it never comes back to the page.
+// Cloudflare Turnstile puts a one-time token in the form (field cf-turnstile-response) once it's
+// sure a person is there; the server checks it before anything else.
+(() => {
+  const form = document.querySelector("[data-trial-form]");
+  if (!form) return;
+  const status = form.querySelector("[data-trial-status]");
+  const button = form.querySelector("button[type=submit]");
+  const label = button.innerHTML;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  // Show a message as text; in an error, e-mail addresses and links become links.
+  const show = (text, ok) => {
+    status.replaceChildren();
+    const re = ok ? /$^/g : /(https:\/\/[^\s]+[^\s.,;:!?)]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g;
+    let last = 0;
+    for (const m of text.matchAll(re)) {
+      status.append(text.slice(last, m.index));
+      const a = document.createElement("a");
+      a.textContent = m[0];
+      a.href = m[0].includes("@") && !m[0].startsWith("http") ? "mailto:" + m[0] : m[0];
+      status.append(a);
+      last = m.index + m[0].length;
+    }
+    status.append(text.slice(last));
+    status.className = "form-status " + (ok ? "ok" : "err");
+    status.hidden = false;
+  };
+  // An error that ends with "e-mail me instead", with the e-mail already written.
+  const fallback = (why) => {
+    const d = new FormData(form);
+    const body = `Hi Gaurav,\n\nI'd like a 14-day trial key for AI Reports Pro.\n\nStore domain: ${d.get("domain") || ""}\nEdition: ${d.get("edition") || ""}\n\nThanks`;
+    show(why + " " + (SITE.contactEmail || "us") + " and I'll send the key by hand.", false);
+    const a = status.querySelector("a[href^='mailto:']");
+    if (a) a.href += "?subject=" + encodeURIComponent("Trial key for AI Reports") + "&body=" + encodeURIComponent(body);
+  };
+  const token = () => String(new FormData(form).get("cf-turnstile-response") || "");
+  const freshCheck = () => {
+    try {
+      if (window.turnstile) window.turnstile.reset(form.querySelector(".cf-turnstile"));
+    } catch {
+      // the widget isn't there; the next try says so
+    }
+  };
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const email = String(d.get("email") || "").trim();
+    const domain = String(d.get("domain") || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return show("Please enter a valid e-mail address.", false), form.email.focus();
+    if (!domain) return show("Please enter your store's web address, like shop.example.com.", false), form.domain.focus();
+    if (!d.get("edition")) return show("Please choose Magento Open Source or Adobe Commerce.", false);
+    button.disabled = true;
+    button.textContent = "Checking…";
+    status.hidden = true;
+    try {
+      // The check usually finishes while people type; give it a few more seconds if not.
+      for (let i = 0; i < 40 && !token(); i++) await sleep(250);
+      if (!token()) {
+        return fallback(window.turnstile
+          ? "The check that you're not a bot hasn't finished. Please complete it above the button and send again, or e-mail"
+          : "The check that you're not a bot didn't load (a browser extension may block challenges.cloudflare.com). Allow it and reload, or e-mail");
+      }
+      button.textContent = "Sending…";
+      const res = await fetch(form.action, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email, domain, edition: d.get("edition"), token: token(), website: d.get("website") || "" }),
+      });
+      const reply = await res.json().catch(() => null);
+      if (!reply || typeof reply.message !== "string") return fallback("The form couldn't reach the server just now. Please try again in a minute, or e-mail");
+      show(reply.message, !!reply.ok);
+      if (reply.ok) form.classList.add("is-done");
+    } catch {
+      fallback("The form couldn't reach the server just now. Please try again in a minute, or e-mail");
+    } finally {
+      button.disabled = false;
+      button.innerHTML = label;
+      // Tokens work once: get a new one for the next try.
+      if (!form.classList.contains("is-done")) freshCheck();
+    }
+  });
+})();

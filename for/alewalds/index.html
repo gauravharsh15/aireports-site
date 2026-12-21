@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Reports för Alewalds | Gaurav Extensions</title>
+  <meta name="description" content="En visning på 2½ minut av AI Reports för Magento och en provnyckel för 14 dagar, för Alewalds.">
+  <meta name="robots" content="noindex, nofollow">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Reports för Alewalds | Gaurav Extensions">
+  <meta property="og:description" content="En visning på 2½ minut av AI Reports för Magento och en provnyckel för 14 dagar, för Alewalds.">
+  <meta property="og:image" content="https://gauravextensions.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-count-base="/for/alewalds/">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo-mark.svg" alt="" width="28" height="28">Gaurav Extensions</a>
+    <nav class="nav">
+      <a href="/ai-reports/">AI Reports</a>
+      <a href="/log-monitor/">LogMonitor</a>
+      <a href="/guides/">Guides</a>
+      <a href="/docs.html">Docs</a>
+      <a class="btn btn-primary nav-cta" href="#watch" data-play-tour>Se visningen</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero trial-hero for-hero">
+    <span class="blob blob-1" aria-hidden="true"></span>
+    <span class="blob blob-2" aria-hidden="true"></span>
+    <div class="wrap">
+      <span class="pill-note rise" style="--d:.05s"><b>För Alewalds</b>En kort visning och en gratis provperiod</span>
+      <h1 class="rise" style="--d:.12s">Ställ frågor om butikens data, <span>på svenska.</span></h1>
+      <p class="lead rise" style="--d:.22s">Hej Alewalds! AI Reports är ett Magento-tillägg som jag har byggt: ert team skriver en fråga i adminpanelen och får svaret från butikens egen data på några sekunder, tillsammans med frågan som kördes. Här nedan finns en visning på 2½ minut (på engelska) och ett formulär för en provperiod som redan är ifyllt för er butik.</p>
+
+      <figure class="shot hero-shot hero-video reveal" id="watch">
+        <div class="vid">
+          <video id="tour-video" controls playsinline preload="metadata" poster="/images/aireports-demo-poster.jpg" aria-label="Se visningen (2½ min)">
+            <source src="/images/aireports-demo.mp4" type="video/mp4">
+          </video>
+          <button class="vid-play" type="button" data-play-tour aria-label="Se visningen (2½ min)"><span class="vid-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="vid-label">Se visningen (2½ min)</span></button>
+        </div>
+        <figcaption>Inspelad i en demobutik med 22 000 ordrar. Varje svar är ett riktigt AI-svar; väntetiderna är förkortade.</figcaption>
+      </figure>
+
+      <p class="for-qs-head reveal">Frågor som Alewalds kan ställa</p>
+      <div class="for-qs reveal">
+        <span class="q-chip"><i class="">Fråga</i>Vilka produkter sålde bäst i december, jämfört med december förra året?</span>
+        <span class="q-chip"><i class="t2">Fråga</i>Vilka produkter har öppna ordrar men är slut i lager?</span>
+        <span class="q-chip"><i class="t3">Fråga</i>Hur såg omsättningen ut per månad 2026, jämfört med 2025?</span>
+        <span class="q-chip"><i class="t4">Fråga</i>Vilka aktiva produkter saknar bild?</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="trial reveal">
+        <form class="trial-form" data-trial-form method="post" action="https://wuetygwpupwjhospscwi.supabase.co/functions/v1/trial" novalidate>
+          <div class="field">
+            <label for="t-email">Jobbmejl</label>
+            <input id="t-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="namn@alewalds.se">
+            <small>Nyckeln skickas hit. Engångsadresser fungerar inte.</small>
+          </div>
+          <div class="field">
+            <label for="t-domain">Butikens domän</label>
+            <input id="t-domain" name="domain" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="253" required placeholder="butik.exempel.se" value="alewalds.se">
+            <small>Redan ifyllt. Staging- och lokala kopior av butiken ingår.</small>
+          </div>
+          <fieldset class="field">
+            <legend>Utgåva</legend>
+            <div class="choice">
+              <label><input type="radio" name="edition" value="opensource" required> Magento Open Source</label>
+              <label><input type="radio" name="edition" value="commerce"> Adobe Commerce</label>
+            </div>
+            <small>Adobe Commerce Cloud räknas som Adobe Commerce.</small>
+          </fieldset>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAG2G28Mj6l4fbcX9" data-action="trial" data-theme="light" data-size="flexible" data-appearance="interaction-only"></div>
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-primary" type="submit">Mejla mig en provnyckel för 14 dagar <span class="arr" aria-hidden="true">→</span></button>
+          <p class="form-status" data-trial-status role="status" aria-live="polite" hidden></p>
+          <noscript><p class="form-status err">Formuläret kräver JavaScript. Mejla annars gaurav@gauravextensions.com med butikens domän och utgåva.</p></noscript>
+          <p class="form-fine">Inget kort, inget konto, inget samtal. Genom att be om en nyckel godkänner du <a href="/licence.html">licensen</a> (på engelska). Vi använder din e-postadress, butikens domän och din IP-adress för att skicka nyckeln och hålla oss till en provperiod per butik, och Cloudflare Turnstile kontrollerar att du inte är en robot (<a href="/privacy.html">integritet</a>).</p>
+        </form>
+
+        <aside class="trial-how" aria-label="Bra att veta">
+          <h2>Bra att veta</h2>
+          <ul class="ticks">
+            <li><b>Endast läsning.</b> Tillägget använder en egen databasanslutning med enbart läsbehörighet, så det kan inte ändra något.</li>
+            <li><b>Er egen AI-nyckel</b> (Claude, OpenAI eller Gemini), från ungefär 0,05 $ per fråga.</li>
+            <li><b>Integritet först.</b> I tabelläge lämnar er data aldrig er server; i svarsläge maskeras namn, e-postadresser och adresser.</li>
+            <li><b>Frågor på svenska</b> får svar på svenska. Själva gränssnittet är på engelska.</li>
+            <li><b>Cirka 15 minuter att installera</b> med Composer, med <a href="/docs.html">installationsguiden</a> (på engelska).</li>
+            <li><b>14 dagar med Pro</b> i en live-butik. Därefter <a href="/ai-reports/#pricing">köper ni en licens</a> eller kör <code>composer remove</code>.</li>
+            
+          </ul>
+          <p class="t-free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Vill du se min kod först? <a href="/ai-reports/#free">AI Reports Free</a> och <a href="/log-monitor/">LogMonitor</a> är gratis och öppen källkod.</span></p>
+        </aside>
+      </div>
+      <p class="for-sign reveal"><b>Gaurav Harsh</b>, utvecklaren bakom AI Reports. Frågor? Svara bara på mitt mejl.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gaurav Extensions</span>
+    <nav>
+      <a href="/ai-reports/">AI Reports</a>
+      <a href="/log-monitor/">LogMonitor</a>
+      <a href="/guides/">Guides</a>
+      <a href="/docs.html">Docs</a>
+      <a href="/releases/">Releases</a>
+      <a href="/user-guide/">User guide</a>
+      <a href="https://polar.sh/gaurav-extensions/portal" rel="noopener">Customer portal</a>
+      <a href="/licence.html">Licence</a>
+      <a href="/privacy.html">Privacy</a>
+      <a data-contact href="#">Contact</a>
+    </nav>
+    <div class="tm">Magento and Adobe Commerce are trademarks of Adobe Inc. Gaurav Extensions is not affiliated with or endorsed by Adobe.</div>
+  </div>
+</footer>
+<script src="/site.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b4a12f6e374f441fac19fbee0a9a2779"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

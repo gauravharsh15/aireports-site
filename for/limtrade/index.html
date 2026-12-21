@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Reports voor Limtrade | Gaurav Extensions</title>
+  <meta name="description" content="Een rondleiding van 2½ minuut door AI Reports voor Magento en een proefsleutel voor 14 dagen, voor Limtrade.">
+  <meta name="robots" content="noindex, nofollow">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Reports voor Limtrade | Gaurav Extensions">
+  <meta property="og:description" content="Een rondleiding van 2½ minuut door AI Reports voor Magento en een proefsleutel voor 14 dagen, voor Limtrade.">
+  <meta property="og:image" content="https://gauravextensions.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-count-base="/for/limtrade/">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo-mark.svg" alt="" width="28" height="28">Gaurav Extensions</a>
+    <nav class="nav">
+      <a href="/ai-reports/">AI Reports</a>
+      <a href="/log-monitor/">LogMonitor</a>
+      <a href="/guides/">Guides</a>
+      <a href="/docs.html">Docs</a>
+      <a class="btn btn-primary nav-cta" href="#watch" data-play-tour>Bekijk de rondleiding</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero trial-hero for-hero">
+    <span class="blob blob-1" aria-hidden="true"></span>
+    <span class="blob blob-2" aria-hidden="true"></span>
+    <div class="wrap">
+      <span class="pill-note rise" style="--d:.05s"><b>Voor Limtrade</b>Een korte rondleiding en een gratis proefperiode</span>
+      <h1 class="rise" style="--d:.12s">Stel vragen over je winkeldata, <span>gewoon in het Nederlands.</span></h1>
+      <p class="lead rise" style="--d:.22s">Hallo Limtrade. AI Reports is een Magento-extensie die ik heb gebouwd: je team typt een vraag in de admin en krijgt binnen seconden het antwoord uit de eigen data van limtrade.nl, met de query die is uitgevoerd. Hieronder een rondleiding van 2½ minuut (in het Engels) en een proefformulier dat al voor je winkel is ingevuld.</p>
+
+      <figure class="shot hero-shot hero-video reveal" id="watch">
+        <div class="vid">
+          <video id="tour-video" controls playsinline preload="metadata" poster="/images/aireports-demo-poster.jpg" aria-label="Bekijk de rondleiding (2½ min)">
+            <source src="/images/aireports-demo.mp4" type="video/mp4">
+          </video>
+          <button class="vid-play" type="button" data-play-tour aria-label="Bekijk de rondleiding (2½ min)"><span class="vid-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="vid-label">Bekijk de rondleiding (2½ min)</span></button>
+        </div>
+        <figcaption>Opgenomen op een demowinkel met 22.000 bestellingen. Elk antwoord is een echt AI-antwoord; het wachten is ingekort.</figcaption>
+      </figure>
+
+      <p class="for-qs-head reveal">Vragen die Limtrade kan stellen</p>
+      <div class="for-qs reveal">
+        <span class="q-chip"><i class="">Vraag</i>Welke klanten bestelden vorig jaar rond de feestdagen, maar dit jaar nog niet?</span>
+        <span class="q-chip"><i class="t2">Vraag</i>Welke producten hebben openstaande bestellingen maar geen voorraad?</span>
+        <span class="q-chip"><i class="t3">Vraag</i>Wat was de omzet per maand dit jaar, vergeleken met vorig jaar?</span>
+        <span class="q-chip"><i class="t4">Vraag</i>Welke actieve producten hebben geen afbeelding?</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="trial reveal">
+        <form class="trial-form" data-trial-form method="post" action="https://wuetygwpupwjhospscwi.supabase.co/functions/v1/trial" novalidate>
+          <div class="field">
+            <label for="t-email">Zakelijk e-mailadres</label>
+            <input id="t-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="naam@limtrade.nl">
+            <small>De sleutel wordt hierheen gestuurd. Wegwerpadressen werken niet.</small>
+          </div>
+          <div class="field">
+            <label for="t-domain">Domein van de winkel</label>
+            <input id="t-domain" name="domain" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="253" required placeholder="winkel.voorbeeld.nl" value="limtrade.nl">
+            <small>Al voor je ingevuld. Staging- en lokale kopieën van deze winkel tellen mee.</small>
+          </div>
+          <fieldset class="field">
+            <legend>Editie</legend>
+            <div class="choice">
+              <label><input type="radio" name="edition" value="opensource" required> Magento Open Source</label>
+              <label><input type="radio" name="edition" value="commerce"> Adobe Commerce</label>
+            </div>
+            <small>Adobe Commerce Cloud telt als Adobe Commerce.</small>
+          </fieldset>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAG2G28Mj6l4fbcX9" data-action="trial" data-theme="light" data-size="flexible" data-appearance="interaction-only"></div>
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-primary" type="submit">Mail me een proefsleutel voor 14 dagen <span class="arr" aria-hidden="true">→</span></button>
+          <p class="form-status" data-trial-status role="status" aria-live="polite" hidden></p>
+          <noscript><p class="form-status err">Dit formulier heeft JavaScript nodig. Mail anders gaurav@gauravextensions.com met het domein en de editie van je winkel.</p></noscript>
+          <p class="form-fine">Geen creditcard, geen account, geen gesprek. Met een aanvraag ga je akkoord met de <a href="/licence.html">licentie</a> (Engels). We gebruiken je e-mailadres, winkeldomein en IP-adres om de sleutel te sturen en één proefperiode per winkel te bewaken, en Cloudflare Turnstile controleert dat je geen bot bent (<a href="/privacy.html">privacy</a>).</p>
+        </form>
+
+        <aside class="trial-how" aria-label="Goed om te weten">
+          <h2>Goed om te weten</h2>
+          <ul class="ticks">
+            <li><b>Alleen lezen.</b> Het werkt via een eigen database-verbinding met alleen leesrechten, dus het kan niets wijzigen.</li>
+            <li><b>Je eigen AI-sleutel</b> (Claude, OpenAI of Gemini), vanaf ongeveer $0,05 per vraag.</li>
+            <li><b>Privacy voorop.</b> In tabelmodus verlaat je data je server niet; in antwoordmodus worden namen, e-mailadressen en adressen gemaskeerd.</li>
+            <li><b>Vragen in het Nederlands</b> krijgen een antwoord in het Nederlands. De schermen zelf zijn in het Engels.</li>
+            <li><b>Ongeveer 15 minuten installeren</b> met Composer, met de <a href="/docs.html">installatiegids</a> (Engels).</li>
+            <li><b>14 dagen Pro</b> op één live winkel. Daarna <a href="/ai-reports/#pricing">een licentie kopen</a>, of <code>composer remove</code>.</li>
+            
+          </ul>
+          <p class="t-free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Eerst mijn code bekijken? <a href="/ai-reports/#free">AI Reports Free</a> en <a href="/log-monitor/">LogMonitor</a> zijn gratis en open source.</span></p>
+        </aside>
+      </div>
+      <p class="for-sign reveal"><b>Gaurav Harsh</b>, de developer die AI Reports heeft gebouwd. Vragen? Beantwoord gewoon mijn e-mail.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gaurav Extensions</span>
+    <nav>
+      <a href="/ai-reports/">AI Reports</a>
+      <a href="/log-monitor/">LogMonitor</a>
+      <a href="/guides/">Guides</a>
+      <a href="/docs.html">Docs</a>
+      <a href="/releases/">Releases</a>
+      <a href="/user-guide/">User guide</a>
+      <a href="https://polar.sh/gaurav-extensions/portal" rel="noopener">Customer portal</a>
+      <a href="/licence.html">Licence</a>
+      <a href="/privacy.html">Privacy</a>
+      <a data-contact href="#">Contact</a>
+    </nav>
+    <div class="tm">Magento and Adobe Commerce are trademarks of Adobe Inc. Gaurav Extensions is not affiliated with or endorsed by Adobe.</div>
+  </div>
+</footer>
+<script src="/site.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b4a12f6e374f441fac19fbee0a9a2779"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

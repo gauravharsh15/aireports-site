@@ -40,6 +40,11 @@
     <h1>Releases</h1>
     <p class="lead-left">What changed in each version, newest first. To update, follow <a href="/docs.html">Docs › Updating</a>. If you stop renewing, you keep every version released while your plan was active.</p>
 
+    <section class="release" id="v3-0-4">
+      <h2>3.0.4 <span class="release-date">22 December 2026</span></h2>
+      <p class="release-title">Large totals are no longer hidden</p>
+      <ul><li><b>Big amounts show in Answer mode.</b> The privacy filter mistook long decimal numbers for phone numbers, so a total of 100,000 or more (for example a year's revenue) and some averages came back as <i>[phone]</i>. Amounts are now always shown. Phone numbers, e-mail addresses, card numbers and addresses are still masked as before.</li><li>No database changes. After updating, the store snapshot rebuilds overnight, or run <code>bin/magento aireports:knowledge:build</code> straight away.</li></ul>
+    </section>
     <section class="release" id="v3-0-3">
       <h2>3.0.3 <span class="release-date">1 December 2026</span></h2>
       <p class="release-title">Long questions no longer time out</p>

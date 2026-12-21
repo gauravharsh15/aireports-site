@@ -602,3 +602,14 @@ details p { color: var(--text-2); margin: 0 0 22px; max-width: 46em; }
 .t-free { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0 0; padding-top: 18px; border-top: 1px solid var(--border); color: var(--text-2); font-size: 15px; }
 .t-free svg { flex: none; width: 18px; height: 18px; color: var(--ok); margin-top: 3px; }
 @media (max-width: 820px) { .trial { grid-template-columns: 1fr; max-width: 560px; } .trial-form { padding: 22px; } }
+
+/* ---- /for/<company>/: a page made for one company we e-mailed ---- */
+.for-hero { padding-bottom: 16px; }
+.for-hero h1 { font-size: clamp(36px, 5vw, 62px); }
+.for-hero .hero-shot { margin-top: 40px; max-width: 980px; }
+.for-qs-head { margin: 44px 0 14px; font-size: 13px; font-weight: 600; color: var(--text-3); letter-spacing: .02em; }
+.for-qs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 980px; margin: 0 auto; }
+.for-qs .q-chip { white-space: normal; text-align: left; }
+.for-sign { max-width: 980px; margin: 28px auto 0; color: var(--text-2); font-size: 15px; }
+.for-sign b { color: var(--text); font-weight: 600; }
+@media (max-width: 760px) { .for-qs { justify-content: flex-start; } }

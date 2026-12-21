@@ -57,6 +57,23 @@ document.querySelectorAll("[data-contact]").forEach((el) => {
 const year = document.getElementById("year");
 if (year) year.textContent = String(new Date().getFullYear());
 
+// Count an event in Cloudflare Web Analytics as a view of a tiny page (e.g. /watch/played/): a hidden
+// frame loads it and its own snippet counts it. No cookies. Each event counts once per visit.
+const counted = new Set();
+const countView = (path) => {
+  if (counted.has(path)) return;
+  counted.add(path);
+  const f = document.createElement("iframe");
+  f.src = path;
+  f.hidden = true;
+  f.tabIndex = -1;
+  f.setAttribute("aria-hidden", "true");
+  document.body.appendChild(f);
+};
+// Pages made for one company (/for/<company>/) count their own plays and trial requests under
+// that page's path, so we can see that the company looked; everywhere else counts under /watch/.
+const countBase = document.body.dataset.countBase || "/watch/";
+
 // After checkout Polar sends buyers here with ?customer_session_token=...: thank them and link
 // straight to their account (where the licence key is), then drop the token from the address bar.
 (() => {
@@ -231,23 +248,11 @@ const reduceMotion = (() => {
   v.addEventListener("click", () => { if (v.paused && !v.controls) play(); });
   v.addEventListener("play", () => { fig.classList.add("playing"); v.controls = true; });
 
-  // Count plays and full watches in Cloudflare Web Analytics as views of /watch/played/ and
-  // /watch/finished/. A hidden frame loads that tiny page, which runs the same snippet: no cookies,
-  // nothing per person. Changing this page's URL instead would also count the homepage again.
+  // Count plays and full watches as views of /watch/played/ and /watch/finished/ (see countView).
+  // Changing this page's URL instead would also count the page itself again.
   // Browsers only start sound-on playback after a press, so link scanners never get counted.
-  const sent = new Set();
-  const count = (what) => {
-    if (sent.has(what)) return;
-    sent.add(what);
-    const f = document.createElement("iframe");
-    f.src = "/watch/" + what + "/";
-    f.hidden = true;
-    f.tabIndex = -1;
-    f.setAttribute("aria-hidden", "true");
-    document.body.appendChild(f);
-  };
-  v.addEventListener("play", () => count("played"));
-  v.addEventListener("ended", () => count("finished"));
+  v.addEventListener("play", () => countView(countBase + "played/"));
+  v.addEventListener("ended", () => countView(countBase + "finished/"));
 })();
 
 // Copy buttons next to install commands.
@@ -340,7 +345,10 @@ document.querySelectorAll("[data-copy]").forEach((b) => {
       const reply = await res.json().catch(() => null);
       if (!reply || typeof reply.message !== "string") return fallback("The form couldn't reach the server just now. Please try again in a minute, or e-mail");
       show(reply.message, !!reply.ok);
-      if (reply.ok) form.classList.add("is-done");
+      if (reply.ok) {
+        form.classList.add("is-done");
+        if (document.body.dataset.countBase) countView(countBase + "requested/");
+      }
     } catch {
       fallback("The form couldn't reach the server just now. Please try again in a minute, or e-mail");
     } finally {
